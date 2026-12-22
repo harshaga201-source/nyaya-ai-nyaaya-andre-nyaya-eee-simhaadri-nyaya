@@ -3,22 +3,25 @@
 Engine order:
 
 1. Gemini multimodal audio (best quality) when ``GEMINI_API_KEY`` is set.
-2. Local whisper.cpp executable (fully offline after one download). Whisper is
-   multilingual and performs its own acoustic language identification, so a
-   citizen can speak any of the 11 supported languages without choosing one.
+2. Local whisper.cpp (fully offline). A dedicated multilingual pass names the
+   spoken language acoustically, then a language-specific Indic Whisper
+   fine-tune writes the transcript. The fine-tunes are much more accurate for
+   Hindi, Marathi, Tamil, Telugu, Kannada, Malayalam and Gujarati than the
+   general multilingual model.
 3. No engine - the client falls back to the browser SpeechRecognition API.
 
-The local engine works in two stages:
-
-* ``ggml-base`` runs a language-detection-only pass (``-dl``). It is small and
-  finishes in about a second, and its acoustic language ID is accurate.
-* A stronger model transcribes the clip with the detected language forced. If
-  the written script contradicts that language (a known Whisper failure, e.g.
-  Telugu decoded into Kannada letters), the clip is translated to English
-  instead and that meaning is translated back into the citizen's language.
-
-Every response carries the detected language so the answer, the UI and the
-text-to-speech voice follow what the citizen actually spoke.
+Accuracy notes
+--------------
+* Beam search and temperature fallback stay enabled. The previous CLI flags
+  (``-bs 1 -nf -mc 0``) forced greedy decoding with no recovery and produced
+  wrong spellings on exactly the short legal questions citizens ask.
+* Voice activity detection (Silero VAD) trims silence so the decoder does not
+  hallucinate words during pauses.
+* Language identification uses the small multilingual model's acoustic
+  detector. The tiny/base detector confidently named Urdu for short Hindi
+  clips; the small detector does not.
+* We never fabricate a transcript. If no engine can read the clip, the result
+  is an empty transcript and the UI asks the citizen to type.
 """
 
 from __future__ import annotations
@@ -30,6 +33,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import threading
 import wave
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
@@ -47,12 +51,8 @@ logger = logging.getLogger(__name__)
 
 _TOOL_DIR = Path(os.getenv("WHISPER_CPP_DIR") or (BASE_DIR / "tools" / "whisper"))
 
-# Tiny model used only to name the language (fast, ~0.8 s on a laptop CPU).
-_DETECT_MODEL_PREFERENCE = ("ggml-base.bin", "ggml-tiny.bin")
-
-# Stronger model used to write the transcript. The small model is the best
-# speed/accuracy trade-off for Indian languages on CPU; medium and turbo are
-# accurate for Hindi/Tamil but take 11-15 s per clip without fixing Telugu.
+# Multilingual models, best first. Used for English, for languages without a
+# dedicated fine-tune, and as the safe fallback for every language.
 _TRANSCRIBE_MODEL_PREFERENCE = (
     "ggml-small.bin",
     "ggml-medium-q5_0.bin",
@@ -60,13 +60,47 @@ _TRANSCRIBE_MODEL_PREFERENCE = (
     "ggml-tiny.bin",
 )
 
-# Whisper's native Telugu decoding is unreliable (it emits Kannada or mixed
-# Devanagari script). Translating the clip to English and then rendering that
-# meaning back into Telugu is both faster and correct.
-_DIRECT_TRANSLATE_LANGUAGES = frozenset({"te"})
+# Acoustic language identification. The small model is markedly more reliable
+# than base/tiny on 2-5 second citizen questions.
+_LID_MODEL_PREFERENCE = ("ggml-small.bin", "ggml-base.bin", "ggml-tiny.bin")
+
+# Monolingual Indic Whisper fine-tunes (IIT Madras / vasista22 family, q5_1).
+# Each one is ~181 MB and loads in about a second.
+_FINE_MODELS: Dict[str, str] = {
+    "hi": "ggml-hi-small.bin",
+    "mr": "ggml-mr-small.bin",
+    "ml": "ggml-ml-small.bin",
+    "ta": "ggml-ta-small.bin",
+    "te": "ggml-te-small.bin",
+    "kn": "ggml-kn-small.bin",
+    "gu": "ggml-gu-small.bin",
+    # No vasista22 Bengali checkpoint exists; this is the BengaliAI medium
+    # fine-tune converted to GGML (q5_0). Slower than the small models but the
+    # multilingual model produced punctuation noise for Bengali.
+    "bn": "ggml-bn-medium-q5_0.bin",
+}
+
+_VAD_MODEL_NAME = "ggml-silero-v5.1.2.bin"
+
+# Punjabi has no whisper.cpp fine-tune, and the multilingual model transliterates
+# it into Devanagari or English. AI4Bharat's IndicConformer Punjabi CTC model is
+# run through a small helper because onnxruntime has no wheel for the backend's
+# Python 3.15. The helper is optional: without it Punjabi voice input falls back
+# to the browser recognizer instead of returning a wrong transcript.
+_PUNJABI_DIR = BASE_DIR / "tools" / "punjabi"
+_PUNJABI_SCRIPT = BASE_DIR / "scripts" / "punjabi_asr.py"
+_punjabi_python_cache: Optional[list] = None
+_punjabi_python_checked = False
+_punjabi_lock = threading.Lock()
 
 _DETECT_RE = re.compile(
     r"auto-detected language:\s*([a-zA-Z]{2,3})\s*\(\s*p\s*=\s*([0-9.]+)\s*\)"
+)
+
+_NOISE_RE = re.compile(
+    r"\[(?:blank_?audio|silence|music|inaudible|noise|applause|laughter)\]|"
+    r"\((?:music|silence|inaudible)\)|[\u266a\u266b]",
+    re.IGNORECASE,
 )
 
 
@@ -79,8 +113,13 @@ def _find_executable() -> Optional[str]:
         ):
             if candidate.is_file():
                 return str(candidate)
-    found = shutil.which("whisper-cli") or shutil.which("main")
-    return found
+    return shutil.which("whisper-cli") or shutil.which("main")
+
+
+def _usable_model(path: Path) -> bool:
+    # The smallest whisper checkpoint is ~59 MB (base q5). A partial download
+    # crashes the decoder, so require a plausible minimum.
+    return path.is_file() and path.stat().st_size > 20 * 1024 * 1024
 
 
 def _find_model(preference: Tuple[str, ...] = _TRANSCRIBE_MODEL_PREFERENCE) -> Optional[str]:
@@ -89,23 +128,134 @@ def _find_model(preference: Tuple[str, ...] = _TRANSCRIBE_MODEL_PREFERENCE) -> O
         path = Path(explicit)
         if not path.is_absolute():
             path = _TOOL_DIR / explicit
-        if path.is_file():
+        if _usable_model(path):
             return str(path)
 
     if not _TOOL_DIR.is_dir():
         return None
     for preferred in preference:
         candidate = _TOOL_DIR / preferred
-        # A partial model download would crash the decoder; require a
-        # plausible size (the smallest model is ~75 MB).
-        if candidate.is_file() and candidate.stat().st_size > 50 * 1024 * 1024:
+        if _usable_model(candidate):
             return str(candidate)
     models = [
         path
         for path in sorted(_TOOL_DIR.glob("ggml-*.bin"))
-        if path.stat().st_size > 50 * 1024 * 1024
+        if _usable_model(path) and "silero" not in path.name.lower()
     ]
     return str(models[0]) if models else None
+
+
+def _find_fine_model(language: str) -> Optional[str]:
+    name = _FINE_MODELS.get(normalize_language_code(language))
+    if not name:
+        return None
+    path = _TOOL_DIR / name
+    return str(path) if _usable_model(path) else None
+
+
+def _find_vad_model() -> Optional[str]:
+    path = _TOOL_DIR / _VAD_MODEL_NAME
+    # Silero VAD is under 1 MB, so it cannot use the transcription-model
+    # minimum. It only has to exist and be plausible.
+    if path.is_file() and path.stat().st_size > 100_000:
+        return str(path)
+    return None
+
+
+def _punjabi_files_ready() -> bool:
+    return (
+        (_PUNJABI_DIR / "model.onnx").is_file()
+        and (_PUNJABI_DIR / "tokenizer_pa.model").is_file()
+        and _PUNJABI_SCRIPT.is_file()
+    )
+
+
+def _find_punjabi_python() -> Optional[list]:
+    """Return a Python interpreter that can import onnxruntime, if any.
+
+    Prefers an explicit ``PUNJABI_PYTHON`` setting, then the Windows launcher
+    for Python 3.11 (onnxruntime has wheels for 3.11 but not for 3.15 yet),
+    then any python3.11 on PATH.
+    """
+    global _punjabi_python_cache, _punjabi_python_checked
+    if _punjabi_python_checked:
+        return _punjabi_python_cache
+    _punjabi_python_checked = True
+
+    candidates = []
+    explicit = os.getenv("PUNJABI_PYTHON")
+    if explicit:
+        candidates.append([explicit])
+    launcher = shutil.which("py")
+    if launcher:
+        candidates.append([launcher, "-3.11"])
+    for name in ("python3.11", "python311"):
+        found = shutil.which(name)
+        if found:
+            candidates.append([found])
+    candidates.append(
+        [str(Path.home() / "AppData" / "Local" / "Programs" / "Python" / "Python311" / "python.exe")]
+    )
+
+    for command in candidates:
+        if not Path(command[0]).exists() and shutil.which(command[0]) is None:
+            continue
+        try:
+            probe = subprocess.run(
+                [*command, "-c", "import onnxruntime, sentencepiece, librosa, soundfile, numpy"],
+                capture_output=True,
+                timeout=60,
+            )
+        except Exception:  # noqa: BLE001
+            continue
+        if probe.returncode == 0:
+            _punjabi_python_cache = command
+            return _punjabi_python_cache
+    _punjabi_python_cache = None
+    return None
+
+
+def punjabi_available() -> bool:
+    return bool(_punjabi_files_ready() and _find_punjabi_python())
+
+
+def _transcribe_punjabi(audio_path: str) -> Optional[Dict[str, Any]]:
+    """Run the IndicConformer Punjabi helper; None when it is unavailable."""
+    interpreter = _find_punjabi_python()
+    if not interpreter or not _punjabi_files_ready():
+        return None
+
+    command = [*interpreter, str(_PUNJABI_SCRIPT), audio_path, "--model-dir", str(_PUNJABI_DIR)]
+    # Loading a 470 MB model is memory-hungry; serialize requests rather than
+    # running several copies at once.
+    with _punjabi_lock:
+        try:
+            proc = subprocess.run(
+                command, capture_output=True, text=True, encoding="utf-8",
+                errors="replace", timeout=180,
+            )
+        except subprocess.TimeoutExpired:
+            logger.warning("Punjabi helper timed out")
+            return None
+    if proc.returncode != 0:
+        logger.warning("Punjabi helper failed: %s", (proc.stderr or proc.stdout or "")[-400:])
+        return None
+    raw = (proc.stdout or "").strip().splitlines()
+    if not raw:
+        return None
+    try:
+        payload = json.loads(raw[-1])
+    except Exception:  # noqa: BLE001
+        logger.warning("Punjabi helper returned invalid JSON: %s", raw[-1][:200])
+        return None
+    transcript = _clean_transcript(str(payload.get("transcript") or ""))
+    if not transcript:
+        return None
+    return {
+        "text": transcript,
+        "confidence": float(payload.get("confidence") or 0.0),
+        "model": "indicconformer-pa",
+    }
 
 
 def _available() -> bool:
@@ -124,12 +274,16 @@ def engine_status() -> Dict[str, Any]:
     else:
         engine = "none"
     model = _find_model()
-    detect_model = _find_model(_DETECT_MODEL_PREFERENCE)
+    lid_model = _find_model(_LID_MODEL_PREFERENCE)
+    fine = {code: Path(path).name for code in _FINE_MODELS if (path := _find_fine_model(code))}
     return {
         "server_stt": engine != "none",
         "engine": engine,
         "model": Path(model).name if model else None,
-        "detect_model": Path(detect_model).name if detect_model else None,
+        "detect_model": Path(lid_model).name if lid_model else None,
+        "fine_models": fine,
+        "vad": bool(_find_vad_model()),
+        "punjabi_helper": punjabi_available(),
         "gemini": gemini_ready,
         "local_ready": local_ready,
         "auto_detect": True,
@@ -142,10 +296,12 @@ def warmup_async() -> None:
     status = engine_status()
     if status["server_stt"]:
         logger.info(
-            "Speech engine ready: %s (%s, language ID: %s) - automatic language detection enabled",
+            "Speech engine ready: %s (%s, LID: %s, Indic fine-tunes: %s, VAD: %s) - automatic language detection enabled",
             status["engine"],
             status.get("model") or "cloud",
             status.get("detect_model") or "cloud",
+            len(status.get("fine_models") or {}),
+            "on" if status.get("vad") else "off",
         )
     else:
         logger.warning(
@@ -158,6 +314,9 @@ def _clean_transcript(text: str) -> str:
     cleaned = (text or "").strip()
     cleaned = re.sub(r"^```(?:json)?|```$", "", cleaned, flags=re.MULTILINE).strip()
     cleaned = re.sub(r"^\s*(transcript|text)\s*[:\-]\s*", "", cleaned, flags=re.IGNORECASE)
+    cleaned = _NOISE_RE.sub(" ", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    cleaned = re.sub(r"\s+([,.;:!?।])", r"\1", cleaned)
     return cleaned.strip().strip('"').strip()
 
 
@@ -181,22 +340,30 @@ def _audio_suffix(audio_bytes: bytes) -> str:
         return ".webm"
     if b"ftyp" in audio_bytes[:20]:
         return ".m4a"
+    if audio_bytes[:3] == b"ID3" or audio_bytes[:2] in (b"\xff\xfb", b"\xff\xf3", b"\xff\xf2"):
+        return ".mp3"
     return ".wav"
 
 
 def _looks_degenerate(text: str) -> bool:
     """Catch repetition loops such as 'सारिलिलिलिलि...' from weak decodes."""
     value = (text or "").strip()
-    if len(value) < 24:
+    if len(value) < 20:
         return False
-    if re.search(r"(.)\1{11,}", value):
+    if re.search(r"(.)\1{9,}", value):
         return True
-    # The same 8-character chunk appearing many times means the decoder is stuck.
+    # The same 6-character chunk appearing many times means the decoder is stuck.
     counts: Dict[str, int] = {}
-    for index in range(0, max(0, len(value) - 8)):
-        chunk = value[index : index + 8]
+    for index in range(0, max(0, len(value) - 6)):
+        chunk = value[index : index + 6]
         counts[chunk] = counts.get(chunk, 0) + 1
     return bool(counts) and max(counts.values()) >= 6
+
+
+def _thread_count(share: int = 1) -> int:
+    cpu = os.cpu_count() or 4
+    # Leave headroom for uvicorn/translation and for a parallel LID pass.
+    return max(2, min(8, (cpu // max(1, share)) - 1))
 
 
 def _run_whisper(
@@ -207,30 +374,33 @@ def _run_whisper(
     out_base: str,
     translate: bool = False,
     detect_only: bool = False,
-    timeout: int = 180,
+    use_vad: bool = False,
+    timeout: int = 240,
 ) -> str:
     """Run whisper.cpp once and return its console output ('' on failure)."""
-    threads = max(1, min(8, os.cpu_count() or 4))
     cmd = [
         executable,
         "-m", model,
         "-f", audio_path,
         "-l", "auto" if detect_only else language,
-        "-t", str(threads),
+        "-t", str(_thread_count()),
     ]
     if detect_only:
         # Print the detection line (no -np here) and exit after one encoder pass.
         cmd.append("-dl")
     else:
         cmd += [
-            "-bs", "1",
-            "-nf",
-            "-mc", "0",
-            "-oj",
+            # Keep beam search and temperature fallback at their defaults: the
+            # old greedy flags (`-bs 1 -nf -mc 0`) were a major accuracy loss.
+            "-sns",          # suppress non-speech tokens
+            "-ojf",          # full JSON with token probabilities
             "-of", out_base,
             "-nt",
             "-np",
         ]
+        vad = _find_vad_model() if use_vad else None
+        if vad:
+            cmd += ["--vad", "-vm", vad, "-vt", "0.5", "-vspd", "250", "-vsd", "300"]
         if translate:
             cmd.append("-tr")
 
@@ -260,24 +430,43 @@ def _run_whisper(
     return combined
 
 
-def _read_json_text(out_base: str) -> str:
+def _read_json(out_base: str) -> Dict[str, Any]:
+    """Read whisper.cpp's full JSON: text, language and mean token probability."""
     json_path = out_base + ".json"
     if not os.path.isfile(json_path):
-        return ""
+        return {"text": "", "language": None, "confidence": 0.0}
     try:
         with open(json_path, "r", encoding="utf-8", errors="replace") as handle:
             payload = json.load(handle)
-        return _clean_transcript(
-            "".join(segment.get("text", "") for segment in payload.get("transcription", []))
-        )
     except Exception as exc:  # noqa: BLE001
         logger.warning("Could not read whisper JSON: %s", exc)
-        return ""
+        return {"text": "", "language": None, "confidence": 0.0}
+
+    segments = payload.get("transcription") or []
+    text = _clean_transcript("".join(segment.get("text", "") for segment in segments))
+
+    probabilities = []
+    for segment in segments:
+        for token in segment.get("tokens") or []:
+            value = token.get("p")
+            if isinstance(value, (int, float)) and 0.0 <= value <= 1.0:
+                raw = str(token.get("text") or "")
+                if raw.startswith("[_") or raw.startswith("<|"):
+                    continue
+                probabilities.append(float(value))
+    confidence = sum(probabilities) / len(probabilities) if probabilities else 0.0
+
+    language = (payload.get("result") or {}).get("language")
+    return {
+        "text": text,
+        "language": normalize_language_code(language) if language else None,
+        "confidence": confidence,
+    }
 
 
 def _detect_spoken_language(executable: str, audio_path: str) -> Tuple[Optional[str], float]:
-    """Fast acoustic language ID using the small base model (about one second)."""
-    model = _find_model(_DETECT_MODEL_PREFERENCE)
+    """Acoustic language ID using the small multilingual model (~5 s)."""
+    model = _find_model(_LID_MODEL_PREFERENCE)
     if not model:
         return None, 0.0
 
@@ -295,28 +484,102 @@ def _detect_spoken_language(executable: str, audio_path: str) -> Tuple[Optional[
     return code, probability
 
 
-def _translate_to_english(text: str) -> str:
-    from backend.services.translate import translate_to_english
+def _choose_language(hint: str, detected: Optional[str], probability: float) -> str:
+    """Combine the UI language (a soft hint) with acoustic identification.
 
-    try:
-        return translate_to_english(text)
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("Transcript translation failed: %s", exc)
-        return ""
+    The citizen's selected UI language is a useful tiebreaker for the
+    Devanagari pair (Hindi/Marathi) and for Urdu, which is acoustically close
+    to Hindi. It never overrides a clear acoustic result for a different
+    language: someone can keep the UI in English and still speak Tamil.
+    """
+    detected = detected if detected in SUPPORTED_LANGUAGES else None
+    hindi_family = {"hi", "mr"}
+
+    if hint in SUPPORTED_LANGUAGES:
+        if hint == "ur" and detected in {"ur", "hi"}:
+            return "ur"
+        if hint in hindi_family and detected in hindi_family:
+            return hint
+        if detected and detected != hint and probability >= 0.55:
+            return detected
+        if hint == "en" and detected and detected != "en" and probability >= 0.45:
+            return detected
+        return hint
+
+    if detected:
+        return detected
+    return "en"
 
 
-def _render_transcript(text: str, language: str) -> str:
-    """Translate an English fallback transcript back into the spoken language."""
-    if not text or language == "en":
-        return text
-    from backend.services.translate import translate_text
+def _transcribe_once(
+    executable: str,
+    audio_path: str,
+    language: str,
+    tmp_dir: str,
+    tag: str,
+    prefer_fine: bool = True,
+) -> Dict[str, Any]:
+    model = (_find_fine_model(language) if prefer_fine else None) or _find_model()
+    if not model:
+        return {"text": "", "confidence": 0.0, "model": ""}
+    base = os.path.join(tmp_dir, f"result-{tag}")
+    _run_whisper(
+        executable,
+        model,
+        audio_path,
+        language,
+        base,
+        translate=False,
+        use_vad=True,
+    )
+    result = _read_json(base)
+    result["model"] = Path(model).stem.replace("ggml-", "").replace(".bin", "")
+    return result
 
-    try:
-        localized = translate_text(text, language)
-        return localized or text
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("Transcript rendering failed: %s", exc)
-        return text
+
+def _transcribe_english(
+    executable: str, audio_path: str, language: str, tmp_dir: str, tag: str
+) -> Dict[str, Any]:
+    """Last-resort semantic read: translate any language into English."""
+    model = _find_model()
+    if not model:
+        return {"text": "", "confidence": 0.0, "model": ""}
+    base = os.path.join(tmp_dir, f"english-{tag}")
+    _run_whisper(
+        executable,
+        model,
+        audio_path,
+        language,
+        base,
+        translate=True,
+        use_vad=True,
+    )
+    result = _read_json(base)
+    result["model"] = "multilingual+translate"
+    return result
+
+
+def _script_ok(text: str, language: str) -> bool:
+    """True when the transcript is written in the expected script."""
+    if not text:
+        return False
+    expected = expected_script(language)
+    if not expected:
+        return True
+    written = detect_script(text)
+    if expected == "latin":
+        # Latin-script output is acceptable for English, and also for a
+        # romanised Indic query (common in chat-style speech).
+        return written in (None, "latin")
+    return written == expected
+
+
+def _looks_useful(text: str, language: str) -> bool:
+    if len(text.strip()) < 2:
+        return False
+    if _looks_degenerate(text):
+        return False
+    return _script_ok(text, language)
 
 
 def _transcribe_with_gemini(
@@ -387,8 +650,8 @@ def _transcribe_with_whisper_cpp(
     audio_bytes: bytes, language_hint: str
 ) -> Optional[Dict[str, Any]]:
     executable = _find_executable()
-    model = _find_model()
-    if not executable or not model:
+    primary_model = _find_model()
+    if not executable or not primary_model:
         return None
 
     tmp_dir = tempfile.mkdtemp(prefix="nyaya-stt-")
@@ -398,7 +661,6 @@ def _transcribe_with_whisper_cpp(
             handle.write(audio_bytes)
 
         duration = _wav_duration_seconds(audio_path)
-        # A non-WAV container cannot be measured here; let the decoder try it.
         if 0 < duration < 0.25:
             return {
                 "transcript": "",
@@ -408,104 +670,111 @@ def _transcribe_with_whisper_cpp(
                 "method": "too-short",
             }
 
-        # Stage 1 - who is speaking? An explicit language skips detection.
-        requested = language_hint if language_hint in SUPPORTED_LANGUAGES else None
-        probability = 1.0 if requested else 0.0
-        if not requested:
-            requested, probability = _detect_spoken_language(executable, audio_path)
-        if requested not in SUPPORTED_LANGUAGES:
-            requested = None
+        hint = language_hint if language_hint in SUPPORTED_LANGUAGES else "auto"
 
-        # Stage 2 - transcribe in that language.
-        translate_mode = requested in _DIRECT_TRANSLATE_LANGUAGES
-        out_base = os.path.join(tmp_dir, "result")
-        _run_whisper(
-            executable,
-            model,
-            audio_path,
-            requested or "auto",
-            out_base,
-            translate=translate_mode,
-        )
-        transcript = _read_json_text(out_base)
-        method = "whisper.cpp+translate" if translate_mode else "whisper.cpp"
+        # Stage 1 - acoustic language identification (~5 s on CPU).
+        detected, probability = _detect_spoken_language(executable, audio_path)
+        language = _choose_language(hint, detected, probability)
+        if language not in SUPPORTED_LANGUAGES:
+            language = "en"
 
-        # Telugu is decoded by whisper as English on purpose above; render that
-        # meaning back into Telugu so the editable transcript is readable.
-        if translate_mode and transcript:
-            transcript = _render_transcript(transcript, requested or "en")
+        # Punjabi: Whisper has no reliable Punjabi fine-tune and transliterates
+        # into Devanagari/English. Use IndicConformer when its helper runtime is
+        # present; otherwise return an honest empty transcript so the client
+        # falls back to the browser recognizer instead of showing wrong text.
+        if language == "pa":
+            punjabi = _transcribe_punjabi(audio_path)
+            punjabi_text = (punjabi or {}).get("text") or ""
+            if punjabi_text and _script_ok(punjabi_text, "pa") and not _looks_degenerate(punjabi_text):
+                confidence = float((punjabi or {}).get("confidence") or 0.0)
+                if hint != "auto" and language == hint:
+                    confidence = max(confidence, 0.85)
+                return {
+                    "transcript": punjabi_text,
+                    "language": "pa",
+                    "engine": "indicconformer",
+                    "confidence": round(max(0.0, min(1.0, confidence)), 3),
+                    "method": "indicconformer-pa+gurmukhi",
+                    "lid_language": detected,
+                    "lid_confidence": round(probability, 3),
+                }
+            return {
+                "transcript": "",
+                "language": "pa",
+                "engine": "whisper.cpp",
+                "confidence": 0.0,
+                "method": "no-punjabi-model",
+                "lid_language": detected,
+                "lid_confidence": round(probability, 3),
+            }
 
-        # If detection failed entirely, whisper's own auto mode already ran and
-        # its JSON carries the language it chose.
-        if requested is None:
-            try:
-                with open(out_base + ".json", "r", encoding="utf-8", errors="replace") as handle:
-                    auto_meta = json.load(handle).get("result") or {}
-                auto_lang = normalize_language_code(str(auto_meta.get("language") or ""))
-                if auto_lang in SUPPORTED_LANGUAGES:
-                    requested = auto_lang
-            except Exception:  # noqa: BLE001
-                pass
-            requested = requested or "en"
+        # Stage 2 - language-specific fine-tune where available; otherwise the
+        # multilingual model. Both keep beam search, fallback and VAD enabled.
+        result = _transcribe_once(executable, audio_path, language, tmp_dir, "primary")
+        transcript = result.get("text") or ""
+        method = f"whisper.cpp+{result.get('model') or 'multilingual'}"
 
-        expected = expected_script(requested) if requested else None
-        written = detect_script(transcript) if transcript else None
-        script_mismatch = bool(
-            transcript
-            and expected
-            and written is not None
-            and written != expected
-        )
-        # A weak decode in the wrong script (or a repetition loop) is useless
-        # for retrieval. Ask whisper for the English meaning instead, then
-        # render it back into the citizen's language for the editable box.
-        if transcript and not translate_mode and (script_mismatch or _looks_degenerate(transcript)):
-            logger.info(
-                "Transcript script %s does not match %s; retrying as English translation",
-                written,
-                requested,
+        # If the fine-tune gave a poor decode (wrong script, repetition,
+        # empty), retry once with the general multilingual model. A fine-tune
+        # occasionally fails on code-mixed speech ("helmet ka challan"). When
+        # there is no fine-tune for the language, the first pass already used
+        # the multilingual model, so a second identical run would only waste
+        # time.
+        has_fine = _find_fine_model(language) is not None
+        if has_fine and not _looks_useful(transcript, language):
+            retry = _transcribe_once(
+                executable, audio_path, language, tmp_dir, "retry", prefer_fine=False
             )
-            fallback_base = os.path.join(tmp_dir, "translated")
-            _run_whisper(
-                executable,
-                model,
-                audio_path,
-                requested or "auto",
-                fallback_base,
-                translate=True,
-            )
-            english = _read_json_text(fallback_base)
-            if english:
-                transcript = _render_transcript(english, requested or "en")
+            retry_text = retry.get("text") or ""
+            if retry_text and (
+                not transcript
+                or _looks_degenerate(transcript)
+                or (_script_ok(retry_text, language) and not _script_ok(transcript, language))
+            ):
+                transcript = retry_text
+                method = f"whisper.cpp+{retry.get('model') or 'multilingual'}"
+
+        # Stage 3 - if the text is still unusable, ask for the English meaning.
+        # This is a semantic fallback, not a fabricated translation: the
+        # transcript shown is what the model actually heard.
+        if transcript and not _looks_useful(transcript, language):
+            english = _transcribe_english(executable, audio_path, language, tmp_dir, "fallback")
+            english_text = english.get("text") or ""
+            if english_text and not _looks_degenerate(english_text):
+                transcript = english_text
                 method = "whisper.cpp+translate"
-            elif _looks_degenerate(transcript):
-                transcript = ""
-
-        # The fallback may have replaced the text, so resolve the final script.
-        written = detect_script(transcript) if transcript else None
 
         if not transcript:
             return {
                 "transcript": "",
-                "language": requested or "en",
+                "language": language,
                 "engine": "whisper.cpp",
                 "confidence": 0.0,
                 "method": "no-speech",
             }
 
-        if requested:
-            confidence = min(0.99, probability) if language_hint == "auto" else 1.0
+        # Resolve the final language from the transcript's own script when the
+        # acoustic pass was ambiguous. This catches e.g. Devanagari output for
+        # a clip the detector called Urdu.
+        text_lang, text_conf, text_method = detect_language(transcript, language)
+        if text_lang in SUPPORTED_LANGUAGES and text_lang != language:
+            if _script_ok(transcript, text_lang):
+                language = text_lang
+                method = f"{method}+{text_method}"
+
+        if hint == "auto":
+            confidence = probability if probability else text_conf
         else:
-            text_lang, text_conf, method = detect_language(transcript, "auto")
-            requested = text_lang
-            confidence = text_conf
+            confidence = max(probability if detected == language else 0.0, 0.9 if language == hint else 0.75)
 
         return {
             "transcript": transcript,
-            "language": requested,
+            "language": language,
             "engine": "whisper.cpp",
             "confidence": round(max(0.0, min(1.0, confidence)), 3),
-            "method": f"{method}+{written or 'script:unknown'}",
+            "method": f"{method}+{detect_script(transcript) or 'script:unknown'}",
+            "lid_language": detected,
+            "lid_confidence": round(probability, 3),
         }
     except Exception as exc:  # noqa: BLE001
         logger.warning("Local speech transcription failed: %s", exc)
@@ -532,6 +801,10 @@ def transcribe_audio(
     hint = normalize_language_code(language_hint)
     if not auto_detect and hint in SUPPORTED_LANGUAGES:
         effective_hint = hint
+    elif hint in SUPPORTED_LANGUAGES and hint != "auto":
+        # Treat the UI language as a hint even in auto mode; the acoustic pass
+        # still overrides it when the citizen clearly speaks another language.
+        effective_hint = hint
     else:
         effective_hint = "auto"
 
@@ -540,9 +813,9 @@ def transcribe_audio(
         result = _transcribe_with_whisper_cpp(audio_bytes, effective_hint)
 
     if result and (result.get("transcript") or "").strip():
-        if effective_hint in SUPPORTED_LANGUAGES:
+        if not auto_detect and effective_hint in SUPPORTED_LANGUAGES:
             result["language"] = effective_hint
-        result["auto_detected"] = effective_hint == "auto"
+        result["auto_detected"] = auto_detect
         return result
 
     return {
@@ -551,5 +824,5 @@ def transcribe_audio(
         "engine": "none",
         "confidence": 0.0,
         "method": "unavailable",
-        "auto_detected": effective_hint == "auto",
+        "auto_detected": auto_detect,
     }

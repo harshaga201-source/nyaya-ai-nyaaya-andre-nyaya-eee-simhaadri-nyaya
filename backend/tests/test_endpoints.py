@@ -1,3 +1,4 @@
+import json
 import sys
 import re
 import uuid
@@ -19,7 +20,9 @@ from backend.models.schemas import (
     LawyerRegisterRequest,
     LawyerConsultRequest
 )
-from backend.routers.chat import chat_endpoint
+from backend.routers.chat import chat_endpoint, get_conversation, delete_conversation
+from backend.services.cache_service import cache_service, normalize_query
+from backend.services.gemini_service import gemini_service
 from backend.routers.traffic import traffic_dispute_endpoint
 from backend.routers.complaint import draft_complaint_endpoint
 from backend.routers.lawyers import (
@@ -50,7 +53,20 @@ def test_all():
     print("   Answer Preview:", chat_res.answer[:120], "...", flush=True)
     print("   Citations:", [f"{c.act}, {c.section}" for c in chat_res.citations], flush=True)
     print("   Cached:", chat_res.is_cached, "| Response Time:", chat_res.response_time_ms, "ms", flush=True)
-    assert len(chat_res.citations) > 0
+    print("   Suggestions:", chat_res.follow_up_suggestions, flush=True)
+    assert 1 <= len(chat_res.citations) <= 5
+    assert {(c.act, c.section) for c in chat_res.citations} == {
+        ("The Motor Vehicles Act, 1988", "129"),
+        ("The Motor Vehicles Act, 1988", "194D"),
+    }
+    for heading in ("In simple words", "What this means for you", "What the law says", "Practical next steps"):
+        assert heading in chat_res.answer, heading
+    assert "Legal information, not legal advice." in chat_res.answer
+    assert chat_res.disclaimer == "Legal information, not legal advice."
+    assert chat_res.conversation_id and chat_res.conversation_id.startswith("conv_")
+    assert len(chat_res.follow_up_suggestions) == 3
+    assert all(suggestion not in chat_res.answer for suggestion in chat_res.follow_up_suggestions)
+    print("   Plain-language headings, disclaimer and follow-up suggestions passed.", flush=True)
 
     # 2. Chat Cached Query (Testing Cache Layer)
     print("\n--- 2. Testing Chat Endpoint (Cache Hit Verification) ---", flush=True)
@@ -58,27 +74,169 @@ def test_all():
     print("   Cached:", chat_cached_res.is_cached, "| Cache Type:", chat_cached_res.cache_type, flush=True)
     print("   Instant Latency:", chat_cached_res.response_time_ms, "ms", flush=True)
     assert chat_cached_res.is_cached == True
+    assert chat_cached_res.cache_type in {"exact", "semantic"}
+    with get_db() as conn:
+        cached_row = conn.execute(
+            "SELECT cache_key FROM query_cache WHERE question = ? AND language = 'en'",
+            (chat_req.message,),
+        ).fetchone()
+    assert cached_row is not None and cached_row["cache_key"].startswith("v3::")
+
+    # 2a. Pre-plain-language cache entries must never be served again.
+    print("\n--- 2a. Testing Cache v3 Guard Against Stale Answers ---", flush=True)
+    stale_question = "Are rooftop solar panels exempt from municipal property tax?"
+    stale_key = "v2::en::" + re.sub(r"[^\w\s]", "", stale_question.lower()).strip()
+    stale_vector = gemini_service.get_embedding(stale_question)
+    with get_db() as conn:
+        conn.execute(
+            "INSERT OR REPLACE INTO query_cache "
+            "(cache_key, question, language, answer, citations, is_general_knowledge, embedding, hit_count) "
+            "VALUES (?, ?, 'en', ?, ?, 1, ?, 0)",
+            (
+                stale_key,
+                stale_question,
+                "STALE_PRE_PLAIN_LANGUAGE_ANSWER",
+                json.dumps([]),
+                json.dumps(stale_vector),
+            ),
+        )
+        conn.commit()
+    try:
+        stale_hit = cache_service.get_cached_answer(stale_question, "en")
+        assert stale_hit is None or "STALE_PRE_PLAIN_LANGUAGE_ANSWER" not in stale_hit[0]
+        assert normalize_query(stale_question, "en").startswith("v3::")
+        print("   Stale v2 cache row ignored; active cache namespace is v3.", flush=True)
+    finally:
+        with get_db() as conn:
+            conn.execute("DELETE FROM query_cache WHERE cache_key = ?", (stale_key,))
+            conn.commit()
 
     # 2b. Grounding Guard: irrelevant questions must be refused, not answered with random sections
     print("\n--- 2b. Testing RAG Grounding Guard (no random laws) ---", flush=True)
-    oos_req = ChatRequest(message="What are the rules for adoption of a child in India?", language="en", force_refresh=True)
+    oos_req = ChatRequest(message="How do I register a trademark for my brand name in India?", language="en", force_refresh=True)
     oos_res = chat_endpoint(oos_req)
     print("   Out-of-scope citations:", len(oos_res.citations), flush=True)
     print("   Out-of-scope answer:", oos_res.answer[:110], "...", flush=True)
     assert oos_res.citations == []
     assert "do not cover" in oos_res.answer.lower()
+    assert "14454" in oos_res.answer
+    assert oos_res.is_follow_up is False
 
-    oos_hi = ChatRequest(message="बच्चे को गोद लेने के नियम क्या हैं?", language="hi", force_refresh=True)
+    oos_hi = ChatRequest(message="ट्रेडमार्क कैसे रजिस्टर करें?", language="hi", force_refresh=True)
     oos_hi_res = chat_endpoint(oos_hi)
     assert oos_hi_res.citations == []
     assert "कवर नहीं" in oos_hi_res.answer
+    assert "14454" in oos_hi_res.answer
+    assert oos_hi_res.is_follow_up is False
+
+    adoption_req = ChatRequest(message="What are the rules for adoption of a child in India?", language="en", force_refresh=True)
+    adoption_res = chat_endpoint(adoption_req)
+    print("   Adoption-intent citations:", [f"{c.section}" for c in adoption_res.citations], flush=True)
+    assert adoption_res.citations, "Expected Hindu Adoptions and Maintenance Act citations"
+    assert all("Hindu Adoptions" in c.act for c in adoption_res.citations), [c.act for c in adoption_res.citations]
 
     purchase_req = ChatRequest(message="I bought a PlayStation and it broke in a week, shop refuses refund", language="en", force_refresh=True)
     purchase_res = chat_endpoint(purchase_req)
     print("   Purchase-intent citations:", [f"{c.section}" for c in purchase_res.citations], flush=True)
     assert purchase_res.citations, "Expected consumer citations for purchase question"
     assert all("Consumer Protection" in c.act for c in purchase_res.citations), [c.act for c in purchase_res.citations]
-    print("   Grounding guard passed: off-topic refused, consumer intent returns only Consumer Protection Act sections.", flush=True)
+    print("   Grounding guard passed: off-topic refused, adoption and consumer intent return the right Acts.", flush=True)
+
+    # 2c. Multi-turn conversations: create, automatic follow-up, explicit
+    # "Continue this topic" context, restore and delete.
+    print("\n--- 2c. Testing Conversation Continuity (create/follow-up/context/restore/delete) ---", flush=True)
+    conversation_ids = []
+    try:
+        first = chat_endpoint(ChatRequest(
+            message="My employer has not paid my salary for three months. What can I do?",
+            language="en",
+            force_refresh=True,
+        ))
+        conversation_ids.append(first.conversation_id)
+        assert first.conversation_id and first.conversation_id.startswith("conv_")
+        assert first.is_follow_up is False
+        assert first.citations and all("Code on Wages" in c.act for c in first.citations)
+        assert {"17", "15", "45"} <= {c.section for c in first.citations}
+        assert len(first.follow_up_suggestions) == 3
+        print("   Turn 1 created conversation:", first.conversation_id, "| citations:", [c.section for c in first.citations], flush=True)
+
+        follow = chat_endpoint(ChatRequest(
+            message="What if my employer still refuses to pay?",
+            language="en",
+            conversation_id=first.conversation_id,
+            force_refresh=True,
+        ))
+        assert follow.conversation_id == first.conversation_id
+        assert follow.is_follow_up is True
+        assert follow.is_cached is False
+        assert "not paid my salary" in (follow.resolved_query or "")
+        assert follow.citations and all("Code on Wages" in c.act for c in follow.citations)
+        assert {"17", "15", "45"} <= {c.section for c in follow.citations}
+        assert follow.follow_up_suggestions and follow.follow_up_suggestions[0] == "Can you explain this in simpler words?"
+        print("   Turn 2 auto follow-up kept topic:", [c.section for c in follow.citations], flush=True)
+
+        context = chat_endpoint(ChatRequest(
+            message="What is the time limit for payment?",
+            language="en",
+            conversation_id=first.conversation_id,
+            context_query="What is the time limit for payment of wages under the Code on Wages?",
+            force_refresh=True,
+        ))
+        assert context.conversation_id == first.conversation_id
+        assert context.is_follow_up is True
+        assert "Continuing the earlier question" in context.answer
+        assert "What is the time limit for payment of wages under the Code on Wages?" in context.answer
+        assert context.citations and all("Code on Wages" in c.act for c in context.citations)
+        assert "17" in {c.section for c in context.citations}
+        print("   Turn 3 explicit Continue-this-topic restored context:", [c.section for c in context.citations], flush=True)
+
+        restored = get_conversation(first.conversation_id)
+        assert restored.id == first.conversation_id
+        assert restored.title and "salary" in restored.title.lower()
+        assert len(restored.messages) == 6
+        assert [message.role for message in restored.messages] == ["user", "assistant"] * 3
+        assert restored.messages[0].content.startswith("My employer")
+        assert restored.messages[2].content == "What if my employer still refuses to pay?"
+        assert any(c.section == "17" for c in restored.messages[1].citations)
+        assert restored.messages[5].citations and all("Code on Wages" in c.act for c in restored.messages[5].citations)
+        print("   Restored conversation with", len(restored.messages), "messages and persisted citations.", flush=True)
+
+        helmet_first = chat_endpoint(ChatRequest(
+            message="What is the fine for driving without wearing a helmet on a two-wheeler?",
+            language="en",
+            force_refresh=True,
+        ))
+        conversation_ids.append(helmet_first.conversation_id)
+        helmet_follow = chat_endpoint(ChatRequest(
+            message="Is the fine different for a pillion rider?",
+            language="en",
+            conversation_id=helmet_first.conversation_id,
+            force_refresh=True,
+        ))
+        assert helmet_follow.is_follow_up is True
+        assert "helmet" in (helmet_follow.resolved_query or "").lower()
+        assert helmet_follow.citations and all("Motor Vehicles Act" in c.act for c in helmet_follow.citations)
+        assert {"129", "194D"} <= {c.section for c in helmet_follow.citations}
+        print("   Second conversation MVA follow-up citations:", [c.section for c in helmet_follow.citations], flush=True)
+
+        deleted = delete_conversation(first.conversation_id)
+        assert deleted["status"] == "deleted" and deleted["conversation_id"] == first.conversation_id
+        conversation_ids.remove(first.conversation_id)
+        for missing_id in (first.conversation_id, "conv_does_not_exist"):
+            try:
+                get_conversation(missing_id)
+                raise AssertionError(f"Conversation {missing_id} should not exist")
+            except HTTPException as exc:
+                assert exc.status_code == 404
+        print("   Conversation delete + 404 on missing conversation passed.", flush=True)
+    finally:
+        for conversation_id in conversation_ids:
+            if not conversation_id:
+                continue
+            try:
+                delete_conversation(conversation_id)
+            except HTTPException:
+                pass
 
     # 3. Emergency Detection Layer
     print("\n--- 3. Testing Emergency Safety Layer ---", flush=True)

@@ -309,6 +309,10 @@ def detect_language(text: Optional[str], hint: Optional[str] = None) -> Tuple[st
         if count >= 2 and (share >= 0.2 or count >= 4):
             if script == "devanagari":
                 return _detect_devanagari(value)
+            if script == "latin":
+                # Latin text is either English or a romanised Indic sentence;
+                # the keyword scorer (with the UI hint) separates them.
+                return _detect_romanised(value, hint)
             candidates = _SCRIPT_LANGUAGES[script]
             confidence = min(0.99, 0.65 + 0.3 * share)
             return candidates[0], confidence, f"script:{script}"

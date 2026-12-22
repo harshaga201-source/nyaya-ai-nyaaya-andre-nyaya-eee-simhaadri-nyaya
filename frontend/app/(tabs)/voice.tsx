@@ -469,7 +469,7 @@ export default function VoiceScreen() {
     try {
       const result = await transcribeAudio(
         audioData,
-        autoDetect ? 'auto' : language,
+        language,
         autoDetect
       );
       const cleaned = (result.transcript || '').trim();

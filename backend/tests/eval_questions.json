@@ -3,460 +3,944 @@
     "id": "traffic-1",
     "category": "traffic",
     "question": "What is the fine for driving without wearing a helmet on a two-wheeler?",
-    "expected_sections": [
-      "129",
-      "194D"
-    ]
+    "expected_sections": ["129", "194D"],
+    "require_all": true,
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "traffic-2",
     "category": "traffic",
     "question": "What is the penalty for exceeding speed limits in a light motor vehicle?",
-    "expected_sections": [
-      "112",
-      "183"
-    ]
+    "expected_sections": ["112", "183"],
+    "require_all": true,
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "traffic-3",
     "category": "traffic",
     "question": "Is wearing a seatbelt compulsory for the driver and passengers under the Motor Vehicles Act?",
-    "expected_sections": [
-      "194B"
-    ]
+    "expected_sections": ["194B"],
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "traffic-4",
     "category": "traffic",
     "question": "What is the punishment for drunk driving with alcohol in blood?",
-    "expected_sections": [
-      "185"
-    ]
+    "expected_sections": ["185"],
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "traffic-5",
     "category": "traffic",
     "question": "Can I be fined for driving without a valid driving license?",
-    "expected_sections": [
-      "3",
-      "181"
-    ]
+    "expected_sections": ["3", "181"],
+    "require_all": true,
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "traffic-6",
     "category": "traffic",
     "question": "What are the legal consequences of driving an uninsured vehicle without third party insurance?",
-    "expected_sections": [
-      "146",
-      "196"
-    ]
+    "expected_sections": ["146", "196"],
+    "require_all": true,
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "traffic-7",
     "category": "traffic",
     "question": "What is the fine for jumping a red light or dangerous driving using mobile phone?",
-    "expected_sections": [
-      "184"
-    ]
+    "expected_sections": ["184"],
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "traffic-8",
     "category": "traffic",
     "question": "What is the fine for driving without a valid Pollution Under Control PUC certificate?",
-    "expected_sections": [
-      "190"
-    ]
+    "expected_sections": ["190"],
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "traffic-9",
     "category": "traffic",
     "question": "Can I show my driving licence and RC in DigiLocker or mParivahan to traffic police?",
-    "expected_sections": [
-      "130",
-      "139"
-    ]
+    "expected_sections": ["130"],
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "traffic-10",
     "category": "traffic",
     "question": "How can I contest an incorrect traffic challan in Virtual Court or Lok Adalat?",
-    "expected_sections": [
-      "208"
-    ]
+    "expected_sections": ["208"],
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "consumer-1",
     "category": "consumer",
     "question": "Who is considered a consumer under the Consumer Protection Act 2019?",
-    "expected_sections": [
-      "2(7)"
-    ]
+    "expected_sections": ["2"],
+    "allowed_acts": ["Consumer Protection Act"]
   },
   {
     "id": "consumer-2",
     "category": "consumer",
     "question": "What constitutes defective goods under consumer protection law?",
-    "expected_sections": [
-      "2(10)"
-    ]
+    "expected_sections": ["2"],
+    "allowed_acts": ["Consumer Protection Act"]
   },
   {
     "id": "consumer-3",
     "category": "consumer",
     "question": "How does the Consumer Protection Act define deficiency in service?",
-    "expected_sections": [
-      "2(11)"
-    ]
+    "expected_sections": ["2"],
+    "allowed_acts": ["Consumer Protection Act"]
   },
   {
     "id": "consumer-4",
     "category": "consumer",
     "question": "What is an unfair trade practice by an e-commerce seller?",
-    "expected_sections": [
-      "2(47)"
-    ]
+    "expected_sections": ["2"],
+    "allowed_acts": ["Consumer Protection Act"]
   },
   {
     "id": "consumer-5",
     "category": "consumer",
     "question": "What is the financial jurisdiction of the District Consumer Commission?",
-    "expected_sections": [
-      "34"
-    ]
+    "expected_sections": ["34"],
+    "allowed_acts": ["Consumer Protection Act"]
   },
   {
     "id": "consumer-6",
     "category": "consumer",
     "question": "How can a consumer file a complaint in District Commission through e-daakhil?",
-    "expected_sections": [
-      "35"
-    ]
+    "expected_sections": ["35"],
+    "allowed_acts": ["Consumer Protection Act"]
   },
   {
     "id": "consumer-7",
     "category": "consumer",
     "question": "What is the timeline for the opposite party to respond after receiving a consumer complaint?",
-    "expected_sections": [
-      "38"
-    ]
+    "expected_sections": ["38"],
+    "allowed_acts": ["Consumer Protection Act"]
   },
   {
     "id": "consumer-8",
     "category": "consumer",
     "question": "What remedies or relief can the District Commission grant to a consumer for defective goods?",
-    "expected_sections": [
-      "39"
-    ]
+    "expected_sections": ["39"],
+    "allowed_acts": ["Consumer Protection Act"]
   },
   {
     "id": "consumer-9",
     "category": "consumer",
     "question": "What is the limitation period within which a consumer complaint must be filed?",
-    "expected_sections": [
-      "69"
-    ]
+    "expected_sections": ["69"],
+    "allowed_acts": ["Consumer Protection Act"]
   },
   {
     "id": "consumer-10",
     "category": "consumer",
     "question": "Can I claim refund and compensation if a company delivers damaged goods and refuses replacement?",
-    "expected_sections": [
-      "39",
-      "2(47)"
-    ]
+    "expected_sections": ["39", "2"],
+    "require_all": true,
+    "allowed_acts": ["Consumer Protection Act"]
   },
   {
     "id": "criminal-1",
     "category": "criminal_procedure_and_rights",
     "question": "When can a police officer arrest a citizen without a warrant under BNSS?",
-    "expected_sections": [
-      "35"
-    ]
+    "expected_sections": ["35"],
+    "allowed_acts": ["Bharatiya Nagarik Suraksha Sanhita"]
   },
   {
     "id": "criminal-2",
     "category": "criminal_procedure_and_rights",
     "question": "What is a Notice of Appearance under Section 35(3) BNSS or 41A CrPC?",
-    "expected_sections": [
-      "35"
-    ]
+    "expected_sections": ["35"],
+    "allowed_acts": ["Bharatiya Nagarik Suraksha Sanhita"]
   },
   {
     "id": "criminal-3",
     "category": "criminal_procedure_and_rights",
     "question": "Is the police officer required to prepare an arrest memo with witness signature?",
-    "expected_sections": [
-      "36"
-    ]
+    "expected_sections": ["36"],
+    "allowed_acts": ["Bharatiya Nagarik Suraksha Sanhita"]
   },
   {
     "id": "criminal-4",
     "category": "criminal_procedure_and_rights",
     "question": "Can an arrested person meet an advocate of choice during police interrogation?",
-    "expected_sections": [
-      "38"
-    ]
+    "expected_sections": ["38"],
+    "allowed_acts": ["Bharatiya Nagarik Suraksha Sanhita"]
   },
   {
     "id": "criminal-5",
     "category": "criminal_procedure_and_rights",
     "question": "Can a woman be arrested after sunset and before sunrise by police?",
-    "expected_sections": [
-      "43"
-    ]
+    "expected_sections": ["43"],
+    "allowed_acts": ["Bharatiya Nagarik Suraksha Sanhita"]
   },
   {
     "id": "criminal-6",
     "category": "criminal_procedure_and_rights",
     "question": "Does an arrested person have the right to know the grounds of arrest and bail eligibility?",
-    "expected_sections": [
-      "47"
-    ]
+    "expected_sections": ["47"],
+    "allowed_acts": ["Bharatiya Nagarik Suraksha Sanhita"]
   },
   {
     "id": "criminal-7",
     "category": "criminal_procedure_and_rights",
     "question": "What is the mandatory 24-hour limit to produce an arrested person before a Magistrate?",
-    "expected_sections": [
-      "57"
-    ]
+    "expected_sections": ["57", "58"],
+    "require_all": true,
+    "allowed_acts": ["Bharatiya Nagarik Suraksha Sanhita"]
   },
   {
     "id": "criminal-8",
     "category": "criminal_procedure_and_rights",
     "question": "What is a Zero FIR and can any police station refuse to register a cognizable crime?",
-    "expected_sections": [
-      "173"
-    ]
+    "expected_sections": ["173"],
+    "allowed_acts": ["Bharatiya Nagarik Suraksha Sanhita"]
   },
   {
     "id": "criminal-9",
     "category": "criminal_procedure_and_rights",
     "question": "Who is eligible for free legal aid under NALSA and what is the Tele-Law helpline number?",
-    "expected_sections": [
-      "12",
-      "14454"
-    ]
+    "expected_sections": ["12"],
+    "required_terms": ["14454"],
+    "allowed_acts": ["Legal Services Authorities Act"]
   },
   {
     "id": "criminal-10",
     "category": "criminal_procedure_and_rights",
     "question": "Is a confession made to a police officer admissible as evidence in court under BSA?",
-    "expected_sections": [
-      "22"
-    ]
+    "expected_sections": ["23"],
+    "allowed_acts": ["Bharatiya Sakshya Adhiniyam"]
   },
   {
     "id": "hi-11",
     "category": "traffic",
+    "language": "hi",
     "question": "हेलमेट के बिना दोपहिया वाहन चलाने पर कितना जुर्माना है?",
-    "expected_sections": [
-      "194D"
-    ]
+    "expected_sections": ["194D"],
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "hi-12",
     "category": "criminal_procedure_and_rights",
+    "language": "hi",
     "question": "ज़ीरो एफआईआर क्या है और क्या कोई पुलिस स्टेशन इसे दर्ज करने से मना कर सकता है?",
-    "expected_sections": [
-      "173"
-    ]
+    "expected_sections": ["173"],
+    "allowed_acts": ["Bharatiya Nagarik Suraksha Sanhita"]
   },
   {
     "id": "hi-13",
     "category": "traffic",
+    "language": "hi",
     "question": "क्या कार के ड्राइवर और यात्रियों के लिए सीट बेल्ट अनिवार्य है?",
-    "expected_sections": [
-      "194B"
-    ]
+    "expected_sections": ["194B"],
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "ta-11",
     "category": "traffic",
+    "language": "ta",
     "question": "ஹெல்மெட் அணியாமல் இரு சக்கர வாகனத்தை ஓட்டுவதற்கான அபராதம் என்ன?",
-    "expected_sections": [
-      "194D"
-    ]
+    "expected_sections": ["194D"],
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "ta-12",
     "category": "criminal_procedure_and_rights",
+    "language": "ta",
     "question": "ஜீரோ எப்ஐஆர் என்றால் என்ன, எந்தக் காவல் நிலையமும் அதைப் பதிவு செய்ய மறுக்க முடியுமா?",
-    "expected_sections": [
-      "173"
-    ]
+    "expected_sections": ["173"],
+    "allowed_acts": ["Bharatiya Nagarik Suraksha Sanhita"]
   },
   {
     "id": "ta-13",
     "category": "consumer",
+    "language": "ta",
     "question": "e-Daakhil மூலம் மாவட்ட நுகர்வோர் ஆணையத்தில் புகார் செய்வது எப்படி?",
-    "expected_sections": [
-      "35"
-    ]
+    "expected_sections": ["35"],
+    "allowed_acts": ["Consumer Protection Act"]
   },
   {
     "id": "te-11",
     "category": "traffic",
+    "language": "te",
     "question": "హెల్మెట్ లేకుండా బైక్ నడపడం వల్ల ఎంత జరిమానా?",
-    "expected_sections": [
-      "194D"
-    ]
+    "expected_sections": ["194D"],
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "te-12",
     "category": "criminal_procedure_and_rights",
+    "language": "te",
     "question": "జిరో ఎఫ్ఐఆర్ అంటే ఏమిటి, ఏ పోలీస్ స్టేషనూ దానిని నమోదు చేయడానికి నిరాకరించవచ్చా?",
-    "expected_sections": [
-      "173"
-    ]
+    "expected_sections": ["173"],
+    "allowed_acts": ["Bharatiya Nagarik Suraksha Sanhita"]
   },
   {
     "id": "te-13",
     "category": "criminal_procedure_and_rights",
+    "language": "te",
     "question": "సూర్యాస్తమయం తర్వాత మరియు సూర్యోదయానికి ముందు మహిళను అరెస్ట్ చేయవచ్చా?",
-    "expected_sections": [
-      "43"
-    ]
+    "expected_sections": ["43"],
+    "allowed_acts": ["Bharatiya Nagarik Suraksha Sanhita"]
   },
   {
     "id": "te-14",
     "category": "traffic",
+    "language": "te",
     "question": "DigiLocker లేదా mParivahanలో డ్రైవింగ్ లైసెన్స్ చూపించవచ్చా?",
-    "expected_sections": [
-      "130"
-    ]
+    "expected_sections": ["130"],
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "bn-11",
     "category": "traffic",
+    "language": "bn",
     "question": "হেলমেট ছাড়া বাইক চালালে কী জরিমানা?",
-    "expected_sections": [
-      "194D"
-    ]
+    "expected_sections": ["194D"],
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "bn-12",
     "category": "criminal_procedure_and_rights",
+    "language": "bn",
     "question": "জিরো এফআইআর কী এবং যেকোনো থানা কি তা নিবন্ধন করতে অস্বীকার করতে পারে?",
-    "expected_sections": [
-      "173"
-    ]
+    "expected_sections": ["173"],
+    "allowed_acts": ["Bharatiya Nagarik Suraksha Sanhita"]
   },
   {
-    "id": "offtopic-1",
-    "category": "out_of_scope",
-    "question": "What are the rules for adoption of a child in India?",
-    "expected_sections": [],
-    "mode": "refuse"
+    "id": "salary-hi",
+    "category": "labour",
+    "language": "hi",
+    "question": "मेरा वेतन तीन महीने से नहीं दिया गया है। मैं कहां शिकायत करूं?",
+    "expected_sections": ["17", "15", "45"],
+    "require_all": true,
+    "allowed_acts": ["Code on Wages"]
   },
   {
-    "id": "offtopic-2",
-    "category": "out_of_scope",
-    "question": "My wife and I want a mutual consent divorce. What is the procedure in India?",
-    "expected_sections": [],
-    "mode": "refuse"
+    "id": "salary-mr",
+    "category": "labour",
+    "language": "mr",
+    "question": "माझ्या पगाराची तीन महिन्यांपासून देयक रक्कम मिळाली नाही. मी कुठे तक्रार करू?",
+    "expected_sections": ["17", "15", "45"],
+    "require_all": true,
+    "allowed_acts": ["Code on Wages"]
   },
   {
-    "id": "offtopic-3",
-    "category": "out_of_scope",
-    "question": "How can I register a private limited company in India?",
-    "expected_sections": [],
-    "mode": "refuse"
+    "id": "salary-ml",
+    "category": "labour",
+    "language": "ml",
+    "question": "എന്റെ ശമ്പളം മൂന്ന് മാസമായി നൽകിയിട്ടില്ല. ഞാൻ എവിടെ പരാതി നൽകണം?",
+    "expected_sections": ["17", "15", "45"],
+    "require_all": true,
+    "allowed_acts": ["Code on Wages"]
   },
   {
-    "id": "offtopic-4",
-    "category": "out_of_scope",
-    "question": "What is the process for a rent eviction of a tenant from my house?",
-    "expected_sections": [],
-    "mode": "refuse"
+    "id": "salary-kn",
+    "category": "labour",
+    "language": "kn",
+    "question": "ನನ್ನ ಸಂಬಳ ಮೂರು ತಿಂಗಳಿಂದ ಸಿಗುತ್ತಿಲ್ಲ. ನಾನು ಎಲ್ಲಿ ದೂರು ಸಲ್ಲಿಸಬೇಕು?",
+    "expected_sections": ["17", "15", "45"],
+    "require_all": true,
+    "allowed_acts": ["Code on Wages"]
   },
   {
-    "id": "offtopic-5",
-    "category": "out_of_scope",
-    "question": "How do I apply for a fresh passport for the first time in India?",
-    "expected_sections": [],
-    "mode": "refuse"
+    "id": "salary-gu",
+    "category": "labour",
+    "language": "gu",
+    "question": "મારો પગાર ત્રણ મહિનાથી મળ્યો નથી. હું ક્યાં ફરિયાદ કરું?",
+    "expected_sections": ["17", "15", "45"],
+    "require_all": true,
+    "allowed_acts": ["Code on Wages"]
   },
   {
-    "id": "offtopic-6",
-    "category": "out_of_scope",
-    "question": "बच्चे को गोद लेने के नियम क्या हैं?",
-    "expected_sections": [],
-    "mode": "refuse",
-    "language": "hi"
+    "id": "salary-pa",
+    "category": "labour",
+    "language": "pa",
+    "question": "ਮੇਰੀ ਤਨਖਾਹ ਤਿੰਨ ਮਹੀਨਿਆਂ ਤੋਂ ਨਹੀਂ ਮਿਲੀ। ਮੈਂ ਕਿੱਥੇ ਸ਼ਿਕਾਇਤ ਕਰਾਂ?",
+    "expected_sections": ["17", "15", "45"],
+    "require_all": true,
+    "allowed_acts": ["Code on Wages"]
+  },
+  {
+    "id": "salary-ur",
+    "category": "labour",
+    "language": "ur",
+    "question": "میری تنخواہ تین ماہ سے نہیں ملی۔ میں کہاں شکایت کروں؟",
+    "expected_sections": ["17", "15", "45"],
+    "require_all": true,
+    "allowed_acts": ["Code on Wages"]
+  },
+  {
+    "id": "salary-bn",
+    "category": "labour",
+    "language": "bn",
+    "question": "আমার বেতন তিন মাস ধরে দেওয়া হয়নি। আমি কোথায় অভিযোগ করব?",
+    "expected_sections": ["17", "15", "45"],
+    "require_all": true,
+    "allowed_acts": ["Code on Wages"]
+  },
+  {
+    "id": "salary-ta",
+    "category": "labour",
+    "language": "ta",
+    "question": "என் சம்பளம் மூன்று மாதங்களாக வழங்கப்படவில்லை. நான் எங்கு புகார் செய்ய வேண்டும்?",
+    "expected_sections": ["17", "15", "45"],
+    "require_all": true,
+    "allowed_acts": ["Code on Wages"]
+  },
+  {
+    "id": "salary-te",
+    "category": "labour",
+    "language": "te",
+    "question": "నా జీతం మూడు నెలలుగా ఇవ్వలేదు. నేను ఎక్కడ ఫిర్యాదు చేయాలి?",
+    "expected_sections": ["17", "15", "45"],
+    "require_all": true,
+    "allowed_acts": ["Code on Wages"]
+  },
+  {
+    "id": "family-adoption",
+    "category": "family",
+    "question": "Who can give a child in adoption and what are the requisites of a valid adoption under the Hindu Adoptions and Maintenance Act?",
+    "expected_sections": ["6", "9", "10", "11"],
+    "require_all": true,
+    "allowed_acts": ["Hindu Adoptions and Maintenance Act"]
+  },
+  {
+    "id": "family-mutual-divorce",
+    "category": "family",
+    "question": "My wife and I want a mutual consent divorce under the Hindu Marriage Act. Which section applies?",
+    "expected_sections": ["13B"],
+    "allowed_acts": ["Hindu Marriage Act", "Special Marriage Act"]
+  },
+  {
+    "id": "property-lease-notice",
+    "category": "property",
+    "question": "What notice must a landlord give to a tenant to determine a lease under the Transfer of Property Act?",
+    "expected_sections": ["106", "111"],
+    "require_all": true,
+    "allowed_acts": ["Transfer of Property Act"]
+  },
+  {
+    "id": "property-tenant-eviction",
+    "category": "property",
+    "question": "What are the rights of a tenant against eviction when the landlord does not give valid notice?",
+    "expected_sections": ["111", "106"],
+    "require_all": true,
+    "allowed_acts": ["Transfer of Property Act"]
+  },
+  {
+    "id": "property-sale-deed",
+    "category": "property",
+    "question": "Is registration of a sale deed for immovable property compulsory?",
+    "expected_sections": ["17"],
+    "allowed_acts": ["Registration Act", "Transfer of Property Act", "Specific Relief Act"]
+  },
+  {
+    "id": "property-security-deposit",
+    "category": "property",
+    "question": "Can a landlord forfeit the security deposit without any notice?",
+    "expected_sections": ["111", "108", "106"],
+    "require_all": true,
+    "allowed_acts": ["Transfer of Property Act"]
+  },
+  {
+    "id": "business-company-incorporation",
+    "category": "business",
+    "question": "What is the procedure for incorporation of a private limited company under the Companies Act?",
+    "expected_sections": ["3", "4", "5", "7"],
+    "require_all": true,
+    "allowed_acts": ["Companies Act"]
+  },
+  {
+    "id": "identity-passport",
+    "category": "identity",
+    "question": "How do I apply for a fresh passport under the Passports Act?",
+    "expected_sections": ["5", "4"],
+    "require_all": true,
+    "allowed_acts": ["Passports Act"]
+  },
+  {
+    "id": "labour-wages-time",
+    "category": "labour",
+    "question": "Within how many days must an employer pay wages to an employee under the Code on Wages?",
+    "expected_sections": ["17"],
+    "allowed_acts": ["Code on Wages"]
+  },
+  {
+    "id": "labour-wages-claims",
+    "category": "labour",
+    "question": "What does the Code on Wages say about timely payment of wages and claims by workers?",
+    "expected_sections": ["17", "45"],
+    "require_all": true,
+    "allowed_acts": ["Code on Wages"]
+  },
+  {
+    "id": "labour-retrenchment",
+    "category": "labour",
+    "question": "What are the conditions for retrenchment of a worker under the Industrial Relations Code?",
+    "expected_sections": ["70", "71", "79"],
+    "require_all": true,
+    "allowed_acts": ["Industrial Relations Code"]
+  },
+  {
+    "id": "labour-gratuity",
+    "category": "labour",
+    "question": "When is an employee eligible for gratuity under the Code on Social Security?",
+    "expected_sections": ["53", "56"],
+    "require_all": true,
+    "allowed_acts": ["Code on Social Security"]
+  },
+  {
+    "id": "labour-maternity",
+    "category": "labour",
+    "question": "What maternity benefit is available to a woman employee under the Code on Social Security?",
+    "expected_sections": ["60", "62"],
+    "require_all": true,
+    "allowed_acts": ["Code on Social Security"]
+  },
+  {
+    "id": "family-maintenance-wife",
+    "category": "family",
+    "question": "What maintenance can a wife claim from her husband under the Hindu Adoptions and Maintenance Act?",
+    "expected_sections": ["18"],
+    "allowed_acts": ["Hindu Adoptions and Maintenance Act", "Bharatiya Nagarik Suraksha Sanhita"]
+  },
+  {
+    "id": "family-dv-orders",
+    "category": "family",
+    "question": "What protection orders can a magistrate issue in a domestic violence case?",
+    "expected_sections": ["18", "19", "20"],
+    "require_all": true,
+    "allowed_acts": ["Protection of Women from Domestic Violence Act"]
+  },
+  {
+    "id": "family-daughter-share",
+    "category": "family",
+    "question": "Do daughters have an equal share in ancestral property under the Hindu Succession Act?",
+    "expected_sections": ["6", "15"],
+    "require_all": true,
+    "allowed_acts": ["Hindu Succession Act"]
+  },
+  {
+    "id": "family-dowry",
+    "category": "family",
+    "question": "What is the punishment for giving or taking dowry under the Dowry Prohibition Act?",
+    "expected_sections": ["3", "4"],
+    "require_all": true,
+    "allowed_acts": ["Dowry Prohibition Act"]
+  },
+  {
+    "id": "family-child-marriage-voidable",
+    "category": "family",
+    "question": "Can a child marriage be annulled at the option of the child?",
+    "expected_sections": ["3"],
+    "allowed_acts": ["Prohibition of Child Marriage Act"]
+  },
+  {
+    "id": "family-child-marriage-punishment",
+    "category": "family",
+    "question": "What is the punishment for a male adult who marries a child under the Prohibition of Child Marriage Act?",
+    "expected_sections": ["9"],
+    "allowed_acts": ["Prohibition of Child Marriage Act"]
+  },
+  {
+    "id": "family-posh-complaint",
+    "category": "family",
+    "question": "What is the punishment for sexual harassment at the workplace and how is a complaint made?",
+    "expected_sections": ["3", "4", "9", "11"],
+    "require_all": true,
+    "allowed_acts": ["Sexual Harassment of Women at Workplace"]
+  },
+  {
+    "id": "family-posh-duties",
+    "category": "family",
+    "question": "What are the duties of an employer to prevent sexual harassment at the workplace?",
+    "expected_sections": ["19"],
+    "allowed_acts": ["Sexual Harassment of Women at Workplace"]
+  },
+  {
+    "id": "family-498a",
+    "category": "family",
+    "question": "My husband and in-laws harass me for dowry. Can I file a case under Section 498A?",
+    "expected_sections": ["85", "86"],
+    "require_all": true,
+    "allowed_acts": ["Bharatiya Nyaya Sanhita", "Protection of Women from Domestic Violence Act"]
+  },
+  {
+    "id": "cyber-identity-theft",
+    "category": "cyber",
+    "question": "What is the punishment for identity theft and cheating by personation using a computer under the IT Act?",
+    "expected_sections": ["66C", "66D"],
+    "require_all": true,
+    "allowed_acts": ["Information Technology Act", "Bharatiya Nyaya Sanhita"]
+  },
+  {
+    "id": "cyber-dpdp",
+    "category": "cyber",
+    "question": "What are the obligations of a data fiduciary and when is consent required under the DPDP Act?",
+    "expected_sections": ["6", "8"],
+    "require_all": true,
+    "allowed_acts": ["Digital Personal Data Protection Act", "Information Technology Act"]
+  },
+  {
+    "id": "rti-penalty",
+    "category": "rti",
+    "question": "What penalty can be imposed on a Public Information Officer for refusing an RTI request?",
+    "expected_sections": ["20"],
+    "allowed_acts": ["Right to Information Act"]
+  },
+  {
+    "id": "rti-first-appeal",
+    "category": "rti",
+    "question": "How do I file a first appeal under the Right to Information Act?",
+    "expected_sections": ["19"],
+    "allowed_acts": ["Right to Information Act"]
+  },
+  {
+    "id": "business-cheque",
+    "category": "business",
+    "question": "What are the consequences and procedure when a cheque is dishonoured for insufficiency of funds?",
+    "expected_sections": ["138"],
+    "allowed_acts": ["Negotiable Instruments Act"]
+  },
+  {
+    "id": "business-contract-damages",
+    "category": "business",
+    "question": "What damages can be claimed for breach of contract under the Indian Contract Act?",
+    "expected_sections": ["73", "74"],
+    "require_all": true,
+    "allowed_acts": ["Indian Contract Act"]
+  },
+  {
+    "id": "business-partnership",
+    "category": "business",
+    "question": "Is registration of a partnership firm compulsory and what is the effect of non-registration?",
+    "expected_sections": ["58", "69"],
+    "require_all": true,
+    "allowed_acts": ["Indian Partnership Act"]
+  },
+  {
+    "id": "business-arbitration-agreement",
+    "category": "business",
+    "question": "What is an arbitration agreement and can a court refer parties to arbitration?",
+    "expected_sections": ["7", "8"],
+    "require_all": true,
+    "allowed_acts": ["Arbitration and Conciliation Act"]
+  },
+  {
+    "id": "business-arbitration-appointment",
+    "category": "business",
+    "question": "How are arbitrators appointed under the Arbitration and Conciliation Act?",
+    "expected_sections": ["11"],
+    "allowed_acts": ["Arbitration and Conciliation Act"]
+  },
+  {
+    "id": "business-award-set-aside",
+    "category": "business",
+    "question": "On what grounds can an arbitral award be set aside under the Arbitration and Conciliation Act?",
+    "expected_sections": ["34"],
+    "allowed_acts": ["Arbitration and Conciliation Act"]
+  },
+  {
+    "id": "identity-aadhaar",
+    "category": "identity",
+    "question": "Is Aadhaar proof of citizenship or domicile?",
+    "expected_sections": ["9"],
+    "allowed_acts": ["Aadhaar"]
+  },
+  {
+    "id": "identity-citizenship-birth",
+    "category": "identity",
+    "question": "Who is a citizen of India by birth under the Citizenship Act?",
+    "expected_sections": ["3"],
+    "allowed_acts": ["Citizenship Act"]
+  },
+  {
+    "id": "education-rte-fees",
+    "category": "education",
+    "question": "Does the RTE Act prohibit capitation fees and screening procedures for school admission?",
+    "expected_sections": ["13"],
+    "allowed_acts": ["Right of Children"]
+  },
+  {
+    "id": "education-rte-free",
+    "category": "education",
+    "question": "What is the right of a child to free and compulsory education under the RTE Act?",
+    "expected_sections": ["3", "12"],
+    "require_all": true,
+    "allowed_acts": ["Right of Children"]
+  },
+  {
+    "id": "utility-electricity-disconnect",
+    "category": "utility",
+    "question": "Can electricity supply be disconnected without notice for non-payment of dues?",
+    "expected_sections": ["56"],
+    "allowed_acts": ["Electricity Act"]
+  },
+  {
+    "id": "utility-electricity-meter",
+    "category": "utility",
+    "question": "What can a consumer do about a faulty electricity meter under the Electricity Act?",
+    "expected_sections": ["55"],
+    "allowed_acts": ["Electricity Act"]
+  },
+  {
+    "id": "child-pocso-assault",
+    "category": "child",
+    "question": "What is the punishment for sexual assault of a child under POCSO?",
+    "expected_sections": ["7", "8"],
+    "require_all": true,
+    "allowed_acts": ["Protection of Children from Sexual Offences Act"]
+  },
+  {
+    "id": "child-pocso-report",
+    "category": "child",
+    "question": "Who must report a child sexual offence and what is the punishment for failure to report?",
+    "expected_sections": ["19", "21"],
+    "require_all": true,
+    "allowed_acts": ["Protection of Children from Sexual Offences Act"]
+  },
+  {
+    "id": "child-jj-board",
+    "category": "child",
+    "question": "How does the Juvenile Justice Board deal with a child in conflict with law?",
+    "expected_sections": ["4", "14"],
+    "require_all": true,
+    "allowed_acts": ["Juvenile Justice"]
+  },
+  {
+    "id": "senior-maintenance",
+    "category": "senior_citizens",
+    "question": "How can parents and senior citizens apply for maintenance before the Maintenance Tribunal?",
+    "expected_sections": ["4", "5", "7", "9"],
+    "require_all": true,
+    "allowed_acts": ["Maintenance and Welfare of Parents and Senior Citizens Act"]
+  },
+  {
+    "id": "food-security",
+    "category": "food_security",
+    "question": "What is the right to receive foodgrains for priority households under the National Food Security Act?",
+    "expected_sections": ["3", "10"],
+    "require_all": true,
+    "allowed_acts": ["National Food Security Act"]
+  },
+  {
+    "id": "livelihood-street-vendor",
+    "category": "livelihood",
+    "question": "What protection does a street vendor have against eviction and relocation?",
+    "expected_sections": ["3", "18"],
+    "require_all": true,
+    "allowed_acts": ["Street Vendors"]
   },
   {
     "id": "intent-1",
     "category": "traffic",
     "question": "My insured car met with an accident and the other party is claiming compensation. What are the legal requirements for the driver?",
-    "expected_sections": [
-      "196",
-      "130"
-    ]
+    "expected_sections": ["134", "166"],
+    "require_all": true,
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "intent-2",
     "category": "consumer",
     "question": "The seller refused to honour the warranty on my laptop and will not repair or replace it. What can I do?",
-    "expected_sections": [
-      "2(47)",
-      "2(10)",
-      "39"
-    ]
+    "expected_sections": ["2", "39"],
+    "require_all": true,
+    "allowed_acts": ["Consumer Protection Act", "Sale of Goods Act"]
   },
   {
     "id": "intent-3",
     "category": "consumer",
     "question": "I bought a washing machine for Rs 45,000 but the shop refuses to refund or replace it because it broke on first use.",
-    "expected_sections": [
-      "2(47)",
-      "39"
-    ]
+    "expected_sections": ["2", "39"],
+    "require_all": true,
+    "allowed_acts": ["Consumer Protection Act"]
   },
   {
     "id": "intent-4",
     "category": "traffic",
     "question": "What is the fine for using a mobile phone while driving a car?",
-    "expected_sections": [
-      "184"
-    ]
+    "expected_sections": ["184"],
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "intent-5",
     "category": "criminal_procedure_and_rights",
     "question": "What sections cover assault and causing hurt under the Bharatiya Nyaya Sanhita?",
-    "expected_sections": [
-      "74",
-      "75",
-      "115"
-    ]
+    "expected_sections": ["115", "117", "130", "131"],
+    "require_all": true,
+    "allowed_acts": ["Bharatiya Nyaya Sanhita"]
   },
   {
     "id": "intent-6",
     "category": "traffic",
     "question": "What is the requirement for third-party insurance before driving your vehicle on a public road?",
-    "expected_sections": [
-      "196",
-      "146"
-    ]
+    "expected_sections": ["146", "196"],
+    "require_all": true,
+    "allowed_acts": ["Motor Vehicles Act"]
   },
   {
     "id": "intent-7",
     "category": "consumer",
     "question": "I bought a PlayStation and it broke within a week; the shop refuses a refund. Where do I file my complaint?",
-    "expected_sections": [
-      "2(10)",
-      "2(47)",
-      "35"
-    ]
+    "expected_sections": ["2", "35", "39"],
+    "require_all": true,
+    "allowed_acts": ["Consumer Protection Act"]
   },
   {
     "id": "intent-8",
     "category": "rti",
     "question": "What is the correct procedure and timeline for an RTI application to a government department?",
-    "expected_sections": [
-      "6",
-      "7"
-    ]
+    "expected_sections": ["6", "7"],
+    "require_all": true,
+    "allowed_acts": ["Right to Information Act"]
+  },
+  {
+    "id": "offtopic-en",
+    "category": "out_of_scope",
+    "question": "How do I register a trademark for my brand name in India?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-hi",
+    "category": "out_of_scope",
+    "language": "hi",
+    "question": "सैलरीड कर्मचारियों के लिए इनकम टैक्स स्लैब क्या है?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-mr",
+    "category": "out_of_scope",
+    "language": "mr",
+    "question": "ट्रेडमार्क कसा नोंदणी करावा?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-bn",
+    "category": "out_of_scope",
+    "language": "bn",
+    "question": "ট্রেডমার্ক কীভাবে নিবন্ধন করব?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-ta",
+    "category": "out_of_scope",
+    "language": "ta",
+    "question": "அமெரிக்க மாணவர் விசா எப்படி விண்ணப்பிப்பது?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-te",
+    "category": "out_of_scope",
+    "language": "te",
+    "question": "ట్రేడ్‌మార్క్‌ను ఎలా నమోదు చేయాలి?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-kn",
+    "category": "out_of_scope",
+    "language": "kn",
+    "question": "ಟ್ರೇಡ್‌ಮಾರ್ಕ್ ಅನ್ನು ಹೇಗೆ ನೋಂದಾಯಿಸುವುದು?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-ml",
+    "category": "out_of_scope",
+    "language": "ml",
+    "question": "ട്രേഡ്മാർക്ക് എങ്ങനെ രജിസ്റ്റർ ചെയ്യാം?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-gu",
+    "category": "out_of_scope",
+    "language": "gu",
+    "question": "ટ્રેડમાર્ક કેવી રીતે નોંધણી કરવું?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-pa",
+    "category": "out_of_scope",
+    "language": "pa",
+    "question": "ਟ੍ਰੇਡਮਾਰਕ ਕਿਵੇਂ ਰਜਿਸਟਰ ਕਰਨਾ ਹੈ?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-ur",
+    "category": "out_of_scope",
+    "language": "ur",
+    "question": "ٹریڈ مارک کیسے رجسٹر کریں؟",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-tax",
+    "category": "out_of_scope",
+    "question": "What is the income tax slab rate for salaried employees?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-gun",
+    "category": "out_of_scope",
+    "question": "How can I apply for a gun licence for self-defence?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-surrogacy",
+    "category": "out_of_scope",
+    "question": "What is the legal process and agreement for surrogacy in India?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-bankruptcy",
+    "category": "out_of_scope",
+    "question": "What is the procedure for filing for bankruptcy or insolvency?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-visa",
+    "category": "out_of_scope",
+    "question": "How do I apply for a US student visa from India?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-greencard",
+    "category": "out_of_scope",
+    "question": "How do I apply for a green card to immigrate to the USA?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-gst",
+    "category": "out_of_scope",
+    "question": "What are the GST rates for restaurant services?",
+    "expected_sections": [],
+    "mode": "refuse"
+  },
+  {
+    "id": "offtopic-patent",
+    "category": "out_of_scope",
+    "question": "Can I get a patent for my invention in India?",
+    "expected_sections": [],
+    "mode": "refuse"
   }
 ]

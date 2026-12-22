@@ -39,6 +39,8 @@ export interface ChatPayload {
   message: string;
   language: string;
   session_id?: string;
+  conversation_id?: string;
+  context_query?: string;
   force_refresh?: boolean;
 }
 
@@ -64,7 +66,30 @@ export interface ChatResponseData {
   cache_type?: string;
   emergency?: EmergencyPayload;
   response_time_ms: number;
+  conversation_id?: string;
+  is_follow_up?: boolean;
+  resolved_query?: string;
+  follow_up_suggestions?: string[];
   disclaimer: string;
+}
+
+export interface ConversationMessageData {
+  id: number;
+  role: 'user' | 'assistant';
+  content: string;
+  citations: CitationItem[];
+  language?: string;
+  category?: string;
+  created_at?: string;
+}
+
+export interface ConversationData {
+  id: string;
+  language: string;
+  title?: string;
+  messages: ConversationMessageData[];
+  created_at?: string;
+  updated_at?: string;
 }
 
 export async function sendChatMessage(payload: ChatPayload): Promise<ChatResponseData> {
@@ -73,12 +98,38 @@ export async function sendChatMessage(payload: ChatPayload): Promise<ChatRespons
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
-  });
+  }, 60000);
   if (!res.ok) {
     const errText = await res.text();
     throw new Error(`Server returned error (${res.status}): ${errText}`);
   }
   return await res.json();
+}
+
+export async function fetchConversation(conversationId: string): Promise<ConversationData> {
+  const baseUrl = getBackendUrl();
+  const res = await fetchWithTimeout(
+    `${baseUrl}/chat/conversations/${encodeURIComponent(conversationId)}`,
+    {},
+    20000
+  );
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Server returned error (${res.status}): ${errText}`);
+  }
+  return await res.json();
+}
+
+export async function deleteConversation(conversationId: string): Promise<void> {
+  const baseUrl = getBackendUrl();
+  const res = await fetchWithTimeout(
+    `${baseUrl}/chat/conversations/${encodeURIComponent(conversationId)}`,
+    { method: 'DELETE' },
+    15000
+  );
+  if (!res.ok && res.status !== 404) {
+    throw new Error(`Could not delete conversation (${res.status}).`);
+  }
 }
 
 export interface TranscribeResult {

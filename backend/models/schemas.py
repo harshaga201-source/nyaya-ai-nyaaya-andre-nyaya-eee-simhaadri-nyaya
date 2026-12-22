@@ -26,6 +26,14 @@ class ChatRequest(BaseModel):
     message: str = Field(..., description="User query or legal question")
     language: str = Field("en", description="Target language code (e.g. en, hi, ta, te)")
     session_id: Optional[str] = None
+    conversation_id: Optional[str] = Field(
+        None,
+        description="Conversation to continue. Omit to start a new conversation.",
+    )
+    context_query: Optional[str] = Field(
+        None,
+        description="Earlier question the citizen explicitly resumed from an answer.",
+    )
     force_refresh: bool = False
 
 class Citation(BaseModel):
@@ -48,7 +56,30 @@ class ChatResponse(BaseModel):
     cache_type: Optional[str] = None # 'exact' or 'semantic'
     emergency: Optional[EmergencyInfo] = None
     response_time_ms: float = 0.0
+    conversation_id: Optional[str] = None
+    is_follow_up: bool = False
+    resolved_query: Optional[str] = None
+    follow_up_suggestions: List[str] = []
     disclaimer: str = "Legal information, not legal advice."
+
+
+class ConversationMessage(BaseModel):
+    id: int
+    role: str
+    content: str
+    citations: List[Citation] = []
+    language: Optional[str] = None
+    category: Optional[str] = None
+    created_at: Optional[str] = None
+
+
+class ConversationResponse(BaseModel):
+    id: str
+    language: str = "en"
+    title: Optional[str] = None
+    messages: List[ConversationMessage] = []
+    created_at: Optional[str] = None
+    updated_at: Optional[str] = None
 
 class TranscribeResponse(BaseModel):
     transcript: str

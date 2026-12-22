@@ -1,10 +1,13 @@
 import sqlite3
 import json
+import logging
 import threading
 from pathlib import Path
 from contextlib import contextmanager
 from typing import Generator
 from backend.config import DB_PATH, LAWYERS_SEED_PATH
+
+logger = logging.getLogger(__name__)
 
 _thread_local = threading.local()
 
@@ -30,6 +33,38 @@ def get_db() -> Generator[sqlite3.Connection, None, None]:
         conn.rollback()
         raise
 
+def ensure_legal_fts(cursor) -> None:
+    """Create the external-content FTS5 index and its sync triggers."""
+    cursor.execute("""
+        CREATE VIRTUAL TABLE IF NOT EXISTS legal_fts USING fts5(
+            act_name, section_number, title, content,
+            content='legal_chunks',
+            content_rowid='id',
+            tokenize='unicode61 remove_diacritics 2'
+        )
+    """)
+    cursor.execute("""
+        CREATE TRIGGER IF NOT EXISTS legal_chunks_ai AFTER INSERT ON legal_chunks BEGIN
+            INSERT INTO legal_fts(rowid, act_name, section_number, title, content)
+            VALUES (new.id, new.act_name, new.section_number, new.title, new.content);
+        END
+    """)
+    cursor.execute("""
+        CREATE TRIGGER IF NOT EXISTS legal_chunks_ad AFTER DELETE ON legal_chunks BEGIN
+            INSERT INTO legal_fts(legal_fts, rowid, act_name, section_number, title, content)
+            VALUES ('delete', old.id, old.act_name, old.section_number, old.title, old.content);
+        END
+    """)
+    cursor.execute("""
+        CREATE TRIGGER IF NOT EXISTS legal_chunks_au AFTER UPDATE ON legal_chunks BEGIN
+            INSERT INTO legal_fts(legal_fts, rowid, act_name, section_number, title, content)
+            VALUES ('delete', old.id, old.act_name, old.section_number, old.title, old.content);
+            INSERT INTO legal_fts(rowid, act_name, section_number, title, content)
+            VALUES (new.id, new.act_name, new.section_number, new.title, new.content);
+        END
+    """)
+
+
 def init_db():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with get_db() as conn:
@@ -45,7 +80,44 @@ def init_db():
                 title TEXT,
                 content TEXT NOT NULL,
                 embedding TEXT NOT NULL, -- JSON array of floats
+                category TEXT DEFAULT 'general',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
+        # Existing databases predate the category column.
+        chunk_columns = {row["name"] for row in cursor.execute("PRAGMA table_info(legal_chunks)").fetchall()}
+        if "category" not in chunk_columns:
+            cursor.execute("ALTER TABLE legal_chunks ADD COLUMN category TEXT DEFAULT 'general'")
+
+        cursor.execute("CREATE INDEX IF NOT EXISTS idx_legal_chunks_category ON legal_chunks(category)")
+
+        # Full-text index over the corpus. External-content FTS5 keeps the
+        # index in sync through triggers, so ingestion only writes the base
+        # table; the queries below use BM25 to prefilter thousands of sections
+        # without scanning them in Python.
+        ensure_legal_fts(cursor)
+
+        # The external-content index starts empty even when legal_chunks was
+        # populated by an older version, so rebuild it whenever the row counts
+        # disagree.
+        try:
+            fts_count = cursor.execute("SELECT COUNT(*) FROM legal_fts").fetchone()[0]
+            chunk_count = cursor.execute("SELECT COUNT(*) FROM legal_chunks").fetchone()[0]
+            if fts_count != chunk_count:
+                cursor.execute("INSERT INTO legal_fts(legal_fts) VALUES('rebuild')")
+        except sqlite3.DatabaseError:
+            logger.warning("FTS5 index is unusable; dropping it so ingestion can rebuild")
+            cursor.execute("DROP TABLE IF EXISTS legal_fts")
+            ensure_legal_fts(cursor)
+
+        # Fingerprint of the data/laws directory at ingestion time. It lets the
+        # backend reload the corpus after files are added or replaced.
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS corpus_meta (
+                key TEXT PRIMARY KEY,
+                value TEXT NOT NULL,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
         
@@ -143,6 +215,45 @@ def init_db():
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
+
+        # Existing installations predate the conversation column.
+        log_columns = {row["name"] for row in cursor.execute("PRAGMA table_info(chat_logs)").fetchall()}
+        if "conversation_id" not in log_columns:
+            cursor.execute("ALTER TABLE chat_logs ADD COLUMN conversation_id TEXT")
+
+        # 7. Multi-turn conversations. A citizen can reload the app (or open the
+        # same conversation link on another device) and continue asking
+        # follow-up questions about the earlier query.
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS conversations (
+                id TEXT PRIMARY KEY,
+                language TEXT DEFAULT 'en',
+                title TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS conversation_messages (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                conversation_id TEXT NOT NULL,
+                role TEXT NOT NULL, -- 'user' or 'assistant'
+                content TEXT NOT NULL,
+                citations TEXT, -- JSON array of citation objects
+                language TEXT,
+                category TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE
+            )
+        """)
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_conversation_messages_conv "
+            "ON conversation_messages(conversation_id, id)"
+        )
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_conversations_updated "
+            "ON conversations(updated_at)"
+        )
         
         # Demo profiles are owned by the seed file. Refresh them on every boot so
         # existing installations receive the expanded/corrected directory, while

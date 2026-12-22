@@ -45,6 +45,64 @@ L10N: Dict[str, Dict[str, object]] = {
                 "• The Public Information Officer must reply within 30 days (48 hours for life or liberty) [RTI Act, Section 7].",
                 "• Unjustified delay can attract a penalty of up to ₹25,000 on the officer [RTI Act, Section 20].",
             ],
+            "family": [
+                "• Divorce and matrimonial relief are governed by the Hindu Marriage Act, 1955 (S.13) or the Special Marriage Act, 1954 (S.27) [Hindu Marriage Act, Section 13].",
+                "• A wife, children and parents can claim maintenance [Hindu Adoptions and Maintenance Act, Sections 18, 20; BNSS Section 144].",
+                "• Daughters have equal coparcenary rights in ancestral property [Hindu Succession Act, Section 6].",
+                "• Domestic violence relief includes protection, residence and monetary orders [PWDVA, Sections 18-20].",
+                "• Child marriage is voidable and punishable [Prohibition of Child Marriage Act, Sections 3, 9, 10].",
+            ],
+            "labour": [
+                "• Wages must be paid within the statutory time limit; unpaid wages can be claimed under the Code on Wages [Code on Wages, Sections 17, 45].",
+                "• Retrenchment requires the statutory conditions, notice and compensation [Industrial Relations Code, Sections 70, 79].",
+                "• Gratuity is payable after five years of continuous service [Code on Social Security, Section 53].",
+                "• Eligible women employees can claim maternity benefit [Code on Social Security, Section 60].",
+            ],
+            "property": [
+                "• A lease is governed by the Transfer of Property Act; termination generally requires a valid notice to quit [Transfer of Property Act, Sections 106, 111].",
+                "• Sale of immovable property requires a registered sale deed [Transfer of Property Act, Section 54; Registration Act, Section 17].",
+                "• Security deposits are usually governed by the State Rent Control Act and the rent agreement; preserve receipts and written notices.",
+            ],
+            "business": [
+                "• A dishonoured cheque can support a complaint under Section 138 of the Negotiable Instruments Act within the limitation period [Negotiable Instruments Act, Section 138].",
+                "• Breach of contract remedies include damages and compensation [Indian Contract Act, Sections 73, 74].",
+                "• A partnership is governed by the Indian Partnership Act; registration is optional but affects enforceability [Indian Partnership Act, Sections 4, 58, 69].",
+            ],
+            "cyber": [
+                "• Identity theft and cheating by personation online are punishable [IT Act, Sections 66C, 66D].",
+                "• Report cyber fraud immediately at cybercrime.gov.in and call 1930 for payment fraud.",
+                "• Personal data processing obligations are under the DPDP Act [DPDP Act, Sections 5, 6, 8].",
+            ],
+            "education": [
+                "• RTE guarantees free and compulsory education for children aged 6-14 [RTE Act, Sections 3, 12].",
+                "• No capitation fee or screening procedure is permitted for admission [RTE Act, Section 13].",
+                "• Denial of admission can be challenged before the local education authority [RTE Act, Section 15].",
+            ],
+            "identity": [
+                "• Passport applications and issue are governed by the Passports Act [Passports Act, Sections 5, 4].",
+                "• Aadhaar enrolment and authentication are governed by the Aadhaar Act; Aadhaar is not proof of citizenship [Aadhaar Act, Sections 3, 8, 9].",
+            ],
+            "utility": [
+                "• Electricity supply can be disconnected only in accordance with the Act, generally for non-payment after notice [Electricity Act, Section 56].",
+                "• Complain about meter or supply standards to the licensee and the Electricity Ombudsman [Electricity Act, Sections 55, 57].",
+            ],
+            "child": [
+                "• Child sexual abuse is punishable under POCSO [POCSO Act, Sections 3, 4, 7].",
+                "• Children in conflict with law are dealt with by the Juvenile Justice Board [JJ Act, Sections 4, 14, 18].",
+                "• Child marriage is voidable and punishable [Prohibition of Child Marriage Act, Sections 3, 9, 10].",
+            ],
+            "senior": [
+                "• Parents and senior citizens can apply to the Maintenance Tribunal for monthly maintenance [Senior Citizens Act, Sections 4, 5, 9].",
+                "• Maintenance orders are enforceable against the children or relatives [Senior Citizens Act, Section 11].",
+            ],
+            "food": [
+                "• Eligible households have a right to subsidised foodgrains under the NFSA [NFSA, Section 3].",
+                "• State Governments identify priority households for distribution [NFSA, Section 10].",
+            ],
+            "livelihood": [
+                "• Street vendors are protected from arbitrary eviction and relocation [Street Vendors Act, Sections 3, 18].",
+                "• A certificate of vending is required, and relocation entitles the vendor to a new site [Street Vendors Act, Sections 4, 13].",
+            ],
             "default": [
                 "• Eligible citizens can get free legal aid under Section 12 of the Legal Services Authorities Act. Call Tele-Law at 14454.",
             ],
@@ -83,6 +141,64 @@ L10N: Dict[str, Dict[str, object]] = {
             "rti": [
                 "• सूचना अधिकारी को 30 दिनों के भीतर (जीवन या स्वतंत्रता के मामले में 48 घंटे) जवाब देना होगा [RTI Act, Section 7]।",
                 "• बिना कारण देरी पर अधिकारी पर ₹25,000 तक जुर्माना लग सकता है [RTI Act, Section 20]।",
+            ],
+            "family": [
+                "• तलाक और वैवाहिक राहत हिंदू विवाह अधिनियम, 1955 (धारा 13) या विशेष विवाह अधिनियम, 1954 (धारा 27) के अंतर्गत आती है [Hindu Marriage Act, Section 13]।",
+                "• पत्नी, बच्चे और माता-पिता भरण-पोषण का दावा कर सकते हैं [Hindu Adoptions and Maintenance Act, Sections 18, 20; BNSS Section 144]।",
+                "• पुत्रियों को पैतृक संपत्ति में समान अधिकार है [Hindu Succession Act, Section 6]।",
+                "• घरेलू हिंसा में संरक्षण, निवास और आर्थिक राहत के आदेश मिल सकते हैं [PWDVA, Sections 18-20]।",
+                "• बाल विवाह अमान्यकरणीय और दंडनीय है [Prohibition of Child Marriage Act, Sections 3, 9, 10]।",
+            ],
+            "labour": [
+                "• वेतन निर्धारित समय सीमा में देना अनिवार्य है; बकाया वेतन का दावा श्रम संहिता के तहत करें [Code on Wages, Sections 17, 45]।",
+                "• छंटनी के लिए वैधानिक शर्तें, नोटिस और मुआवज़ा आवश्यक है [Industrial Relations Code, Sections 70, 79]।",
+                "• पाँच वर्ष की निरंतर सेवा के बाद ग्रेच्युटी देय है [Code on Social Security, Section 53]।",
+                "• पात्र महिला कर्मचारी मातृत्व लाभ का दावा कर सकती हैं [Code on Social Security, Section 60]।",
+            ],
+            "property": [
+                "• किरायेदारी स्थानांतरण अधिनियम के अंतर्गत है; समाप्ति के लिए वैध नोटिस आवश्यक है [Transfer of Property Act, Sections 106, 111]।",
+                "• अचल संपत्ति की बिक्री के लिए पंजीकृत विक्रय विलेख आवश्यक है [Transfer of Property Act, Section 54; Registration Act, Section 17]।",
+                "• सुरक्षा जमा पर सामान्यतः राज्य किराया नियंत्रण अधिनियम और किराया अनुबंध लागू होता है; रसीदें और लिखित नोटिस सुरक्षित रखें।",
+            ],
+            "business": [
+                "• अनादृत चेक पर सीमा अवधि के भीतर धारा 138 के तहत शिकायत की जा सकती है [Negotiable Instruments Act, Section 138]।",
+                "• अनुबंध भंग पर हर्जाना और मुआवज़ा मिल सकता है [Indian Contract Act, Sections 73, 74]।",
+                "• साझेदारी भारतीय साझेदारी अधिनियम के अंतर्गत है; पंजीकरण वैकल्पिक है पर प्रवर्तनीयता को प्रभावित करता है [Indian Partnership Act, Sections 4, 58, 69]।",
+            ],
+            "cyber": [
+                "• ऑनलाइन पहचान चोरी और प्रतिरूपण से धोखाधड़ी दंडनीय है [IT Act, Sections 66C, 66D]।",
+                "• साइबर धोखाधड़ी की शिकायत cybercrime.gov.in पर करें और भुगतान धोखाधड़ी के लिए 1930 पर कॉल करें।",
+                "• व्यक्तिगत डेटा के प्रसंस्करण पर DPDP अधिनियम लागू होता है [DPDP Act, Sections 5, 6, 8]।",
+            ],
+            "education": [
+                "• RTE 6-14 वर्ष के बच्चों को मुफ्त और अनिवार्य शिक्षा की गारंटी देता है [RTE Act, Sections 3, 12]।",
+                "• प्रवेश में कैपिटेशन फीस या स्क्रीनिंग प्रतिबंधित है [RTE Act, Section 13]।",
+                "• प्रवेश से इनकार पर स्थानीय शिक्षा अधिकारी से शिकायत करें [RTE Act, Section 15]।",
+            ],
+            "identity": [
+                "• पासपोर्ट आवेदन और जारी करना पासपोर्ट अधिनियम के अंतर्गत है [Passports Act, Sections 5, 4]।",
+                "• आधार नामांकन और प्रमाणीकरण आधार अधिनियम के अंतर्गत है; आधार नागरिकता का प्रमाण नहीं है [Aadhaar Act, Sections 3, 8, 9]।",
+            ],
+            "utility": [
+                "• बिजली कनेक्शन केवल अधिनियम के अनुसार, सामान्यतः बकाया पर नोटिस के बाद, काटा जा सकता है [Electricity Act, Section 56]।",
+                "• मीटर या आपूर्ति की गुणवत्ता की शिकायत लाइसेंसी और बिजली लोकपाल से करें [Electricity Act, Sections 55, 57]।",
+            ],
+            "child": [
+                "• बाल यौन शोषण POCSO के तहत दंडनीय है [POCSO Act, Sections 3, 4, 7]।",
+                "• कानून से टकराव में बच्चों के मामले किशोर न्याय बोर्ड में जाते हैं [JJ Act, Sections 4, 14, 18]।",
+                "• बाल विवाह अमान्यकरणीय और दंडनीय है [Prohibition of Child Marriage Act, Sections 3, 9, 10]।",
+            ],
+            "senior": [
+                "• माता-पिता और वरिष्ठ नागरिक भरण-पोषण न्यायाधिकरण में मासिक भरण-पोषण के लिए आवेदन कर सकते हैं [Senior Citizens Act, Sections 4, 5, 9]।",
+                "• भरण-पोषण आदेश संतान या संबंधियों पर प्रवर्तनीय है [Senior Citizens Act, Section 11]।",
+            ],
+            "food": [
+                "• पात्र परिवारों को NFSA के तहत रियायती खाद्यान्न का अधिकार है [NFSA, Section 3]।",
+                "• राज्य सरकार प्राथमिकता वाले परिवारों की पहचान करती है [NFSA, Section 10]।",
+            ],
+            "livelihood": [
+                "• फेरीवालों को मनमानी बेदखली और स्थानांतरण से संरक्षण है [Street Vendors Act, Sections 3, 18]।",
+                "• वेंडिंग प्रमाणपत्र आवश्यक है; स्थानांतरण पर नया स्थान मिलना चाहिए [Street Vendors Act, Sections 4, 13]।",
             ],
             "default": [
                 "• पात्र नागरिक विधिक सेवा प्राधिकरण अधिनियम की धारा 12 के तहत मुफ्त कानूनी सहायता प्राप्त कर सकते हैं। टेली-लॉ 14454 पर कॉल करें।",
@@ -433,6 +549,244 @@ L10N: Dict[str, Dict[str, object]] = {
     },
 }
 
+# ---------------------------------------------------------------------------
+# Plain-language layer
+#
+# Citizens should not have to parse statutory English. Every answer starts with
+# a short everyday summary, then the exact provision, then practical steps.
+# English and Hindi carry full category-specific guidance; the other supported
+# languages carry localised headings, generic meaning and generic next steps,
+# while the statutory excerpts themselves are translated at render time.
+# ---------------------------------------------------------------------------
+
+PLAIN_UI: Dict[str, Dict[str, object]] = {
+    "en": {
+        "intro": 'Here is the plain-language answer for your question: "{query}"',
+        "simple": "In simple words",
+        "meaning": "What this means for you",
+        "law": "What the law says",
+        "steps": "Practical next steps",
+        "continuing": "Continuing the earlier question",
+        "generic_meaning": "The sections below are the exact laws for your situation. Read the plain summary first, then read the rights and the practical steps together.",
+        "generic_steps": [
+            "Keep copies of all documents, notices and payment receipts.",
+            "Note the dates, names and reference numbers of every communication.",
+            "Ask for a written reason for any refusal or adverse order.",
+            "Before filing, confirm the strategy with a verified advocate or Tele-Law 14454.",
+        ],
+    },
+    "hi": {
+        "intro": 'आपके प्रश्न "{query}" का सरल भाषा में उत्तर यह है:',
+        "simple": "सरल शब्दों में",
+        "meaning": "इसका आपके लिए क्या अर्थ है",
+        "law": "कानून क्या कहता है",
+        "steps": "व्यावहारिक अगले कदम",
+        "continuing": "पिछले प्रश्न को जारी रखते हुए",
+        "generic_meaning": "नीचे दिए गए प्रावधान आपकी स्थिति के लिए सटीक कानून हैं। पहले सरल सारांश पढ़ें, फिर अधिकारों और व्यावहारिक कदमों को साथ में समझें।",
+        "generic_steps": [
+            "सभी दस्तावेज़, नोटिस और भुगतान रसीदों की प्रतियां रखें।",
+            "हर बातचीत की तारीख, नाम और संदर्भ संख्या नोट करें।",
+            "किसी भी मना करने या प्रतिकूल आदेश का लिखित कारण मांगें।",
+            "फाइल करने से पहले सत्यापित अधिवक्ता या टेली-लॉ 14454 से सलाह लें।",
+        ],
+    },
+    "kn": {
+        "intro": 'ನಿಮ್ಮ ಪ್ರಶ್ನೆ "{query}" ಗೆ ಸರಳ ಭಾಷೆಯಲ್ಲಿ ಉತ್ತರ:',
+        "simple": "ಸರಳ ಮಾತುಗಳಲ್ಲಿ",
+        "meaning": "ಇದರ ಅರ್ಥ ನಿಮಗೆ",
+        "law": "ಕಾನೂನು ಏನು ಹೇಳುತ್ತದೆ",
+        "steps": "ಪ್ರಾಯೋಗಿಕ ಮುಂದಿನ ಹೆಜ್ಜೆಗಳು",
+        "continuing": "ಹಿಂದಿನ ಪ್ರಶ್ನೆಯನ್ನು ಮುಂದುವರಿಸಲಾಗಿದೆ",
+        "generic_meaning": "ಕೆಳಗಿನ ಪ್ರಾವಿಧಾನಗಳು ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಗೆ ಅನ್ವಯಿಸುವ ನಿಖರ ಕಾನೂನುಗಳು. ಮೊದಲು ಸರಳ ಸಾರಾಂಶವನ್ನು ಓದಿ, ನಂತರ ಹಕ್ಕುಗಳು ಮತ್ತು ಪ್ರಾಯೋಗಿಕ ಹೆಜ್ಜೆಗಳನ್ನು ಒಟ್ಟಿಗೆ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ.",
+        "generic_steps": [
+            "ಎಲ್ಲಾ ದಾಖಲೆಗಳು, ನೋಟಿಸ್‌ಗಳು ಮತ್ತು ಪಾವತಿ ರಸೀದಿಗಳ ಪ್ರತಿಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ.",
+            "ಪ್ರತಿ ಸಂವಹನದ ದಿನಾಂಕ, ಹೆಸರು ಮತ್ತು ಉಲ್ಲೇಖ ಸಂಖ್ಯೆಯನ್ನು ಬರೆಯಿರಿ.",
+            "ಯಾವುದೇ ನಿರಾಕರಣೆ ಅಥವಾ ಪ್ರತಿಕೂಲ ಆದೇಶಕ್ಕೆ ಲಿಖಿತ ಕಾರಣ ಕೇಳಿ.",
+            "ಫೈಲ್ ಮಾಡುವ ಮೊದಲು ಪರಿಶೀಲಿತ ವಕೀಲರು ಅಥವಾ ಟೆಲಿ-ಲಾ 14454 ರೊಂದಿಗೆ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+        ],
+    },
+    "ta": {
+        "intro": 'உங்கள் கேள்விக்கு "{query}" எளிய மொழியில் பதில்:',
+        "simple": "எளிய வார்த்தைகளில்",
+        "meaning": "இது உங்களுக்கு என்ன அர்த்தம்",
+        "law": "சட்டம் என்ன கூறுகிறது",
+        "steps": "நடைமுறை அடுத்த படிகள்",
+        "continuing": "முந்தைய கேள்வியைத் தொடர்கிறது",
+        "generic_meaning": "கீழே உள்ள பிரிவுகள் உங்கள் சூழலுக்குப் பொருந்தும் சரியான சட்டங்கள். முதலில் எளிய சுருக்கத்தைப் படியுங்கள், பின்னர் உரிமைகளையும் நடைமுறை படிகளையும் சேர்த்து புரிந்து கொள்ளுங்கள்.",
+        "generic_steps": [
+            "அனைத்து ஆவணங்கள், அறிவிப்புகள் மற்றும் பணம் செலுத்திய ரசீதுகளின் நகல்களை வைத்திருங்கள்.",
+            "ஒவ்வொரு தொடர்பின் தேதி, பெயர் மற்றும் குறிப்பு எண்ணை பதிவு செய்யுங்கள்.",
+            "எந்த மறுப்பு அல்லது பாதகமான உத்தரவுக்கும் எழுத்துப்பூர்வ காரணம் கேளுங்கள்.",
+            "தாக்கல் செய்வதற்கு முன் சரிபார்க்கப்பட்ட வழக்கறிஞர் அல்லது டெலி-லா 14454 உடன் ஆலோசனை பெறுங்கள்.",
+        ],
+    },
+    "te": {
+        "intro": 'మీ ప్రశ్న "{query}" కు సరళమైన భాషలో సమాధానం:',
+        "simple": "సరళమైన మాటల్లో",
+        "meaning": "ఇది మీకు ఏమి అర్థం",
+        "law": "చట్టం ఏమి చెబుతుంది",
+        "steps": "ఆచరణాత్మక తదుపరి చర్యలు",
+        "continuing": "మునుపటి ప్రశ్నను కొనసాగిస్తోంది",
+        "generic_meaning": "క్రింది నిబంధనలు మీ పరిస్థితికి వర్తించే ఖచ్చితమైన చట్టాలు. మొదట సరళ సారాంశాన్ని చదవండి, తర్వాత హక్కులు మరియు ఆచరణాత్మక చర్యలను కలిపి అర్థం చేసుకోండి.",
+        "generic_steps": [
+            "అన్ని పత్రాలు, నోటీసులు మరియు చెల్లింపు రసీదుల కాపీలను ఉంచుకోండి.",
+            "ప్రతి సంభాషణ తేదీ, పేరు మరియు సూచన సంఖ్యను నమోదు చేయండి.",
+            "ఏదైనా నిరాకరణ లేదా ప్రతికూల ఆదేశానికి లిఖిత కారణం అడగండి.",
+            "ఫైల్ చేసే ముందు ధృవీకరించిన న్యాయవాది లేదా టెలి-లా 14454తో సంప్రదించండి.",
+        ],
+    },
+    "ml": {
+        "intro": 'നിങ്ങളുടെ ചോദ്യത്തിന് "{query}" ലളിതമായ ഭാഷയിൽ ഉത്തരം:',
+        "simple": "ലളിതമായ വാക്കുകളിൽ",
+        "meaning": "ഇതിന്റെ അർത്ഥം നിങ്ങൾക്ക്",
+        "law": "നിയമം എന്ത് പറയുന്നു",
+        "steps": "പ്രായോഗിക അടുത്ത നടപടികൾ",
+        "continuing": "മുൻ ചോദ്യം തുടരുന്നു",
+        "generic_meaning": "താഴെയുള്ള വ്യവസ്ഥകൾ നിങ്ങളുടെ സാഹചര്യത്തിന് ബാധകമായ കൃത്യമായ നിയമങ്ങളാണ്. ആദ്യം ലളിതമായ സാരാംശം വായിക്കുക, തുടർന്ന് അവകാശങ്ങളും പ്രായോഗിക നടപടികളും ഒരുമിച്ച് മനസ്സിലാക്കുക.",
+        "generic_steps": [
+            "എല്ലാ രേഖകളുടെയും നോട്ടീസുകളുടെയും പേയ്‌മെന്റ് രസീതുകളുടെയും പകർപ്പുകൾ സൂക്ഷിക്കുക.",
+            "ഓരോ ആശയവിനിമയത്തിന്റെയും തീയതി, പേര്, റഫറൻസ് നമ്പർ എന്നിവ കുറിക്കുക.",
+            "ഏതെങ്കിലും നിരസിക്കലിനോ പ്രതികൂല ഉത്തരവിനോ രേഖാമൂലമുള്ള കാരണം ആവശ്യപ്പെടുക.",
+            "ഫയൽ ചെയ്യുന്നതിന് മുമ്പ് സാക്ഷ്യപ്പെടുത്തിയ അഭിഭാഷകനെയോ ടെലി-ലോ 14454-നെയോ സമീപിക്കുക.",
+        ],
+    },
+    "mr": {
+        "intro": 'तुमच्या प्रश्नाचे "{query}" सोप्या भाषेत उत्तर:',
+        "simple": "सोप्या शब्दांत",
+        "meaning": "याचा तुमच्यासाठी अर्थ",
+        "law": "कायदा काय सांगतो",
+        "steps": "व्यावहारिक पुढील पावले",
+        "continuing": "मागील प्रश्न सुरू आहे",
+        "generic_meaning": "खालील तरतुदी तुमच्या परिस्थितीला लागू होणारे नेमके कायदे आहेत. आधी सोपा सारांश वाचा, नंतर हक्क आणि व्यावहारिक पावले एकत्र समजून घ्या.",
+        "generic_steps": [
+            "सर्व कागदपत्रे, नोटिसा आणि पेमेंट पावत्यांच्या प्रती ठेवा.",
+            "प्रत्येक संवादाची तारीख, नाव आणि संदर्भ क्रमांक नोंदवा.",
+            "कोणत्याही नकार किंवा प्रतिकूल आदेशाचे लेखी कारण मागा.",
+            "फाइल करण्यापूर्वी सत्यापित वकील किंवा टेली-लॉ 14454 यांचा सल्ला घ्या.",
+        ],
+    },
+    "bn": {
+        "intro": 'আপনার প্রশ্নের "{query}" সহজ ভাষায় উত্তর:',
+        "simple": "সহজ কথায়",
+        "meaning": "এর অর্থ আপনার জন্য",
+        "law": "আইন কী বলে",
+        "steps": "ব্যবহারিক পরবর্তী পদক্ষেপ",
+        "continuing": "আগের প্রশ্ন চালিয়ে যাচ্ছে",
+        "generic_meaning": "নিচের ধারাগুলো আপনার পরিস্থিতির জন্য প্রযোজ্য সঠিক আইন। প্রথমে সহজ সারাংশ পড়ুন, তারপর অধিকার ও ব্যবহারিক পদক্ষেপ একসঙ্গে বুঝুন।",
+        "generic_steps": [
+            "সব নথি, নোটিশ এবং পেমেন্ট রসিদের কপি রাখুন।",
+            "প্রতিটি যোগাযোগের তারিখ, নাম ও রেফারেন্স নম্বর লিখে রাখুন।",
+            "কোনো প্রত্যাখ্যান বা বিরূপ আদেশের লিখিত কারণ চান।",
+            "ফাইল করার আগে যাচাইকৃত আইনজীবী বা টেলি-ল 14454-এর পরামর্শ নিন।",
+        ],
+    },
+    "gu": {
+        "intro": 'તમારા પ્રશ્ન "{query}" નો સરળ ભાષામાં જવાબ:',
+        "simple": "સરળ શબ્દોમાં",
+        "meaning": "આનો અર્થ તમારા માટે",
+        "law": "કાયદો શું કહે છે",
+        "steps": "વ્યવહારુ આગળના પગલાં",
+        "continuing": "અગાઉના પ્રશ્નને ચાલુ રાખીને",
+        "generic_meaning": "નીચેની જોગવાઈઓ તમારી પરિસ્થિતિને લાગુ પડતા ચોક્કસ કાયદા છે. પહેલા સરળ સારાંશ વાંચો, પછી અધિકારો અને વ્યવહારુ પગલાં સાથે સમજો.",
+        "generic_steps": [
+            "બધા દસ્તાવેજો, નોટિસ અને ચુકવણી રસીદોની નકલો રાખો.",
+            "દરેક વાતચીતની તારીખ, નામ અને સંદર્ભ નંબર નોંધો.",
+            "કોઈપણ ઇનકાર અથવા પ્રતિકૂળ આદેશનું લેખિત કારણ માંગો.",
+            "ફાઇલ કરતા પહેલા ચકાસાયેલ વકીલ અથવા ટેલી-લો 14454 સાથે સલાહ લો.",
+        ],
+    },
+    "pa": {
+        "intro": 'ਤੁਹਾਡੇ ਸਵਾਲ "{query}" ਦਾ ਸਧਾਰਨ ਭਾਸ਼ਾ ਵਿੱਚ ਜਵਾਬ:',
+        "simple": "ਸਧਾਰਨ ਸ਼ਬਦਾਂ ਵਿੱਚ",
+        "meaning": "ਇਸਦਾ ਤੁਹਾਡੇ ਲਈ ਕੀ ਅਰਥ ਹੈ",
+        "law": "ਕਾਨੂੰਨ ਕੀ ਕਹਿੰਦਾ ਹੈ",
+        "steps": "ਵਿਹਾਰਕ ਅਗਲੇ ਕਦਮ",
+        "continuing": "ਪਿਛਲੇ ਸਵਾਲ ਨੂੰ ਜਾਰੀ ਰੱਖਦੇ ਹੋਏ",
+        "generic_meaning": "ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਵਿਵਸਥਾਵਾਂ ਤੁਹਾਡੀ ਸਥਿਤੀ ਲਈ ਲਾਗੂ ਹੋਣ ਵਾਲੇ ਸਹੀ ਕਾਨੂੰਨ ਹਨ। ਪਹਿਲਾਂ ਸਧਾਰਨ ਸਾਰ ਪੜ੍ਹੋ, ਫਿਰ ਅਧਿਕਾਰ ਅਤੇ ਵਿਹਾਰਕ ਕਦਮ ਇਕੱਠੇ ਸਮਝੋ।",
+        "generic_steps": [
+            "ਸਾਰੇ ਦਸਤਾਵੇਜ਼, ਨੋਟਿਸ ਅਤੇ ਭੁਗਤਾਨ ਰਸੀਦਾਂ ਦੀਆਂ ਕਾਪੀਆਂ ਰੱਖੋ।",
+            "ਹਰ ਗੱਲਬਾਤ ਦੀ ਤਾਰੀਖ, ਨਾਮ ਅਤੇ ਹਵਾਲਾ ਨੰਬਰ ਨੋਟ ਕਰੋ।",
+            "ਕਿਸੇ ਵੀ ਇਨਕਾਰ ਜਾਂ ਪ੍ਰਤੀਕੂਲ ਹੁਕਮ ਦਾ ਲਿਖਤੀ ਕਾਰਨ ਮੰਗੋ।",
+            "ਫਾਇਲ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪ੍ਰਮਾਣਿਤ ਵਕੀਲ ਜਾਂ ਟੈਲੀ-ਲਾਅ 14454 ਨਾਲ ਸਲਾਹ ਕਰੋ।",
+        ],
+    },
+    "ur": {
+        "intro": 'آپ کے سوال "{query}" کا آسان زبان میں جواب:',
+        "simple": "آسان الفاظ میں",
+        "meaning": "اس کا آپ کے لیے کیا مطلب ہے",
+        "law": "قانون کیا کہتا ہے",
+        "steps": "عملی اگلے اقدامات",
+        "continuing": "پچھلے سوال کو جاری رکھتے ہوئے",
+        "generic_meaning": "نیچے دی گئی دفعات آپ کی صورتحال پر لاگو ہونے والے درست قوانین ہیں۔ پہلے آسان خلاصہ پڑھیں، پھر حقوق اور عملی اقدامات کو ساتھ سمجھیں۔",
+        "generic_steps": [
+            "تمام دستاویزات، نوٹسز اور ادائیگی کی رسیدوں کی کاپیاں رکھیں۔",
+            "ہر رابطے کی تاریخ، نام اور حوالہ نمبر نوٹ کریں۔",
+            "کسی بھی انکار یا ناموافق حکم کی تحریری وجہ طلب کریں۔",
+            "دائر کرنے سے پہلے تصدیق شدہ وکیل یا ٹیلی-لا 14454 سے مشورہ کریں۔",
+        ],
+    },
+}
+
+PLAIN_MEANINGS: Dict[str, Dict[str, str]] = {
+    "en": {
+        "police": "The police must follow fixed arrest safeguards. You can ask for the grounds, a written memo, access to a lawyer, and production before a magistrate within 24 hours.",
+        "fir": "You can report a crime at any police station. A Zero FIR must be registered even if the incident happened outside that station's normal area.",
+        "traffic": "The penalty depends on the exact violation. Documents can be shown digitally, and a wrong challan can be contested before the virtual court.",
+        "consumer": "A seller or service provider cannot ignore a genuine defect. You can ask for repair, replacement or refund and file a consumer complaint, usually without a lawyer.",
+        "rti": "You can ask a public authority for information. The officer must reply within the legal time limit, and unjustified delay can attract a penalty.",
+        "family": "Family law sets out rights on marriage, maintenance, inheritance and protection from violence. The court can order money, residence or protection depending on the facts.",
+        "labour": "Wages, termination, gratuity and maternity benefits are protected by the labour codes. Your remedy depends on how long you worked and the type of employer.",
+        "property": "Property and rent rights depend on a valid lease or sale deed, proper notice and registration. Keep written agreements and payment proof.",
+        "business": "Business disputes are decided by the contract, negotiable instruments and company or partnership law. Preserve invoices, agreements and written demands.",
+        "cyber": "Online fraud, identity theft and data misuse are punishable. Report quickly so the transaction can be frozen and electronic evidence preserved.",
+        "education": "Children aged 6 to 14 have a right to free and compulsory schooling. Schools cannot charge capitation fees or screen children unlawfully.",
+        "identity": "Passport, Aadhaar and citizenship documents have fixed application and appeal procedures. Aadhaar is an identity document, not proof of citizenship.",
+        "utility": "Electricity supply cannot be cut off arbitrarily. Billing and meter disputes go first to the licensee and then to the consumer grievance forum.",
+        "child": "Children get special protection under POCSO and juvenile justice law. The priority is the child's safety, dignity and rehabilitation.",
+        "senior": "Parents and senior citizens can seek monthly maintenance from children or relatives through the Maintenance Tribunal.",
+        "food": "Eligible households have a legal right to subsidised foodgrains. A denial can be challenged before the designated authority.",
+        "livelihood": "Street vendors have protection against arbitrary eviction and a right to a vending certificate and a fair relocation process.",
+        "default": "The sections below are the exact statutory anchors. Read the rights and the practical steps together, and confirm the facts with a lawyer.",
+    },
+    "hi": {
+        "police": "पुलिस को गिरफ्तारी के तय कानूनी सुरक्षा उपायों का पालन करना होता है। आप गिरफ्तारी के आधार, लिखित मेमो, वकील से सलाह और 24 घंटे में मजिस्ट्रेट के सामने पेश करने की मांग कर सकते हैं।",
+        "fir": "किसी भी पुलिस थाने में अपराध की सूचना दी जा सकती है। घटना थाने के क्षेत्र से बाहर हुई हो तो भी जीरो एफआईआर दर्ज की जानी चाहिए।",
+        "traffic": "जुर्माना सटीक उल्लंघन पर निर्भर करता है। दस्तावेज़ डिजिटल रूप में दिखाए जा सकते हैं और गलत चालान को वर्चुअल कोर्ट में चुनौती दी जा सकती है।",
+        "consumer": "विक्रेता या सेवा प्रदाता असली दोष को नजरअंदाज नहीं कर सकता। आप मरम्मत, बदलाव या रिफंड मांग सकते हैं और आमतौर पर बिना वकील उपभोक्ता शिकायत दर्ज कर सकते हैं।",
+        "rti": "आप सार्वजनिक प्राधिकरण से जानकारी मांग सकते हैं। अधिकारी को तय समय सीमा में जवाब देना होता है; बिना कारण देरी पर जुर्माना लग सकता है।",
+        "family": "पारिवारिक कानून विवाह, भरण-पोषण, विरासत और हिंसा से सुरक्षा के अधिकार बताता है। तथ्यों के अनुसार अदालत पैसे, निवास या संरक्षण का आदेश दे सकती है।",
+        "labour": "वेतन, छंटनी, ग्रेच्युटी और मातृत्व लाभ श्रम संहिताओं से संरक्षित हैं। उपाय इस पर निर्भर करता है कि आपने कितने समय काम किया और नियोक्ता किस प्रकार का है।",
+        "property": "संपत्ति और किराये के अधिकार वैध लीज या विक्रय पत्र, उचित नोटिस और पंजीकरण पर निर्भर करते हैं। लिखित समझौते और भुगतान के सबूत रखें।",
+        "business": "व्यापार विवाद अनुबंध, परक्राम्य लिखत और कंपनी या साझेदारी कानून से तय होते हैं। बिल, समझौते और लिखित मांग सुरक्षित रखें।",
+        "cyber": "ऑनलाइन धोखाधड़ी, पहचान की चोरी और डेटा का दुरुपयोग दंडनीय है। जल्दी रिपोर्ट करें ताकि लेनदेन रोका जा सके और इलेक्ट्रॉनिक सबूत सुरक्षित रहें।",
+        "education": "6 से 14 वर्ष के बच्चों को मुफ्त और अनिवार्य शिक्षा का अधिकार है। स्कूल कैपिटेशन फीस नहीं ले सकते और बच्चों की अवैध छंटनी नहीं कर सकते।",
+        "identity": "पासपोर्ट, आधार और नागरिकता दस्तावेजों की आवेदन और अपील प्रक्रिया तय है। आधार पहचान का दस्तावेज है, नागरिकता का सबूत नहीं।",
+        "utility": "बिजली मनमाने तरीके से नहीं काटी जा सकती। बिल या मीटर विवाद पहले बिजली कंपनी और फिर उपभोक्ता शिकायत मंच में जाता है।",
+        "child": "बच्चों को पॉक्सो और किशोर न्याय कानून के तहत विशेष सुरक्षा मिलती है। प्राथमिकता बच्चे की सुरक्षा, गरिमा और पुनर्वास है।",
+        "senior": "माता-पिता और वरिष्ठ नागरिक रखरखाव न्यायाधिकरण के माध्यम से बच्चों या रिश्तेदारों से मासिक भरण-पोषण मांग सकते हैं।",
+        "food": "पात्र परिवारों को रियायती खाद्यान्न का कानूनी अधिकार है। मना किए जाने पर निर्धारित प्राधिकरण में शिकायत की जा सकती है।",
+        "livelihood": "रेहड़ी-पटरी विक्रेताओं को मनमानी बेदखली से सुरक्षा और वेंडिंग प्रमाणपत्र तथा उचित पुनर्वास का अधिकार है।",
+        "default": "नीचे दिए गए प्रावधान सटीक कानूनी आधार हैं। अधिकारों और व्यावहारिक कदमों को साथ में पढ़ें और तथ्य वकील से जांचें।",
+    },
+}
+
+
+def get_plain_templates(language: str) -> Dict[str, object]:
+    """Return plain-language headings for a language, defaulting to English."""
+    return PLAIN_UI.get((language or "en").lower(), PLAIN_UI["en"])
+
+
+def get_plain_meaning(language: str, category: str) -> str:
+    """Return a category-specific everyday explanation where available."""
+    lang = (language or "en").lower()
+    meanings = PLAIN_MEANINGS.get(lang, {})
+    return meanings.get(category) or str(get_plain_templates(lang)["generic_meaning"])
+
+
+def get_generic_steps(language: str) -> List[str]:
+    return [str(item) for item in get_plain_templates(language)["generic_steps"]]  # type: ignore[index]
+
+
 SUPPORTED_OUTPUT_LANGUAGES = tuple(L10N.keys())
 
 
@@ -445,15 +799,23 @@ def detect_category(query: str) -> str:
     """Keyword classifier used by the deterministic fallback engine.
 
     Coverage spans all 11 supported languages (native script + the Latin
-    legal vocabulary that citizens naturally mix in, e.g. "Zero FIR").
+    legal vocabulary that citizens naturally mix in, e.g. "Zero FIR"). The
+    order is deliberate: a specific subject (street vendor, senior citizen,
+    cyber fraud, RTE) must win over a broader one that shares a word such as
+    "eviction", "maintenance", "information" or "property".
     """
     q = (query or "").lower()
+    padded = f" {q} "
+
+    def has(*words: str) -> bool:
+        return any(word in padded for word in words)
+
     police_words = (
-        "police", "arrest", "warrant", "stop", "custody", "lockup", "lock-up",
-        "interrogation", "interrogate", "questioned", " थाने",
-        "पुलिस", "गिरफ्तार", "थाने", "गिरफ्तार कर", "हिरासत",
-        "போலீஸ்", "கைது", "காவல்", "கைது செய்",
-        "పోలీస్", "అరెస్ట్", "విచారణ", "ప్రశ్నింపు", "ప్రశ్నించు",
+        "police", "arrest", "warrant", "custody", "lockup", "lock-up",
+        "interrogation", "interrogate", "questioned",
+        "पुलिस", "गिरफ्तार", "थाने", "हिरासत",
+        "போலீஸ்", "கைது", "காவல்",
+        "పోలీస్", "అరెస్ట్", "విచారణ",
         "ಪೊಲೀಸ್", "ಬಂಧನ", "ವಿಚಾರಣೆ",
         "പോലീസ്", "അറസ്റ്റ്", "വിചാരണ",
         "पोलीस", "अटक", "चौकशी",
@@ -464,8 +826,8 @@ def detect_category(query: str) -> str:
     )
     fir_words = (
         "zero fir", "zero-fir", " fir ", " fir", "fir", "first information",
-        "complaint", "register fir", "file fir",
-        "एफआईआर", "एफ.आई.आर", "एफआईयार", "प्राथमिकी", "जीरो एफआईआर", "रिपोर्ट",
+        "register fir", "file fir",
+        "एफआईआर", "एफ.आई.आर", "प्राथमिकी", "जीरो एफआईआर",
         "எப்ஐஆர்", "ஜீரோ எப்ஐஆர்", "புகார்",
         "ఎఫ్ఐఆర్", "జిరో ఎఫ్ఐఆర్", "ఫిర్యాదు",
         "ಎಫ್ಐಆರ್", "ಜೀರೋ ಎಫ್ಐಆರ್", "ದೂರು",
@@ -480,7 +842,7 @@ def detect_category(query: str) -> str:
         "traffic", "vehicle", "helmet", "licence", "license", "challan", "speed",
         "insurance", "drunk", "drink and drive", "seatbelt", "seat belt", "mva",
         "puc", "parking", "driving", "rash", "negligent", "rash driving",
-        "हेलमेट", "चालान", "गाड़ी", "बाइक", "सीट बेल्ट", "हेलमेट",
+        "हेलमेट", "चालान", "गाड़ी", "बाइक", "सीट बेल्ट",
         "ஹெல்மெட்", "சலான்", "வாகன",
         "హెల్మెట్", "చలాన్", "వాహన",
         "ಹೆಲ್ಮೆಟ್", "ಚಲಾನ್", "ವಾಹನ",
@@ -507,29 +869,217 @@ def detect_category(query: str) -> str:
         "صارف", "ریفر",
     )
     rti_words = (
-        "rti", "right to information", "pio", "information", "ఆర్టి",
-        "सूचना", "जानकारी",
-        "தகவல்",
-        "సమాచార",
-        "ಮಾಹಿತಿ",
-        "വിവര",
-        "माहिती",
-        "তথ্য",
-        "માહિતી",
-        "ਜਾਣਕਾਰੀ",
-        "معلومات",
+        "rti", "right to information", "public information officer",
+        "आरटीआई", "सूचना का अधिकार",
+        "தகவல் அறியும் உரிமை",
+        "సమాచార హక్కు",
+        "ಮಾಹಿತಿ ಹಕ್ಕು",
+        "വിവരാവകാശ",
+        "माहिती अधिकार",
+        "তথ্য অধিকার",
+        "માહિતી અધિકાર",
+        "ਸੂਚਨਾ ਦਾ ਅਧਿਕਾਰ",
+        "معلومات تک رسائی",
+    )
+    senior_words = (
+        "senior citizen", "elderly", "old age", "maintenance of parents",
+        "parents", "वरिष्ठ नागरिक", "बुजुर्ग", "वृद्ध", "माता-पिता",
+        "மூத்த குடிமகன்", "வயதான", "பெற்றோர்",
+        "వృద్ధ", "సీనియర్ సిటిజన్", "తల్లిదండ్రులు",
+        "ಹಿರಿಯ ನಾಗರಿಕ", "ವೃದ್ಧ", "ಪೋಷಕರು",
+        "മുതിർന്ന പൗരൻ", "വൃദ്ധ", "മാതാപിതാക്കൾ",
+        "ज्येष्ठ नागरिक", "वृद्ध", "पालक",
+        "প্রবীণ", "বৃদ্ধ", "পিতা-মাতা",
+        "વરિષ્ઠ નાગરિક", "વૃદ્ધ", "માતા-પિતા",
+        "ਵਰਿਸ਼ਠ ਨਾਗਰਿਕ", "ਬਜ਼ੁਰਗ", "ਮਾਪੇ",
+        "بزرگ", "والدین",
+    )
+    food_words = (
+        "ration", "food security", "foodgrain", "pds", "राशन", "खाद्य सुरक्षा",
+        "राशन कार्ड", "உணவு", "రేషన్", "ಆಹಾರ", "റേഷൻ", "अन्न",
+        "রেশন", "રાશન", "ਰਾਸ਼ਨ", "راشن",
+    )
+    livelihood_words = (
+        "street vendor", "hawker", "vending", "vendor", "फेरीवाला", "रेहड़ी",
+        "विक्रेता", "தெரு வியாபாரி", "వీధి వ్యాపారి", "ಬೀದಿ ವ್ಯಾಪಾರಿ",
+        "തെരുവ് വ്യാപാരി", "फेरीवाला", "হকার", "ફેરિયો", "ਰੇਹੜੀ",
+        "ریڑھی", "فروش",
+    )
+    cyber_words = (
+        "online fraud", "cyber", "hacking", "hacked", "otp fraud", "phishing",
+        "identity theft", "fake profile", "social media", "data protection",
+        "personal data", "data breach", "privacy", "password",
+        "साइबर", "ऑनलाइन धोखाधड़ी", "हैकिंग", "ओटीपी", "फिशिंग",
+        "निजी डेटा", "सोशल मीडिया",
+        "சைபர்", "ஹேக்கிங்", "இணைய மோசடி",
+        "సైబర్", "హ్యాకింగ్", "ఆన్‌లైన్ మోసం",
+        "ಸೈಬರ್", "ಹ್ಯಾಕಿಂಗ್", "ಆನ್‌ಲೈನ್ ವಂಚನೆ",
+        "സൈബർ", "ഹാക്കിംഗ്", "ഓൺലൈൻ തട്ടിപ്പ്",
+        "सायबर", "हॅकिंग", "ऑनलाइन फसवणूक",
+        "সাইবার", "হ্যাকিং", "অনলাইন প্রতারণা",
+        "સાયબર", "હેકિંગ", "ઓનલાઇન છેતરપિંડી",
+        "ਸਾਈਬਰ", "ਹੈਕਿੰਗ", "ਆਨਲਾਈਨ ਧੋਖਾਧੜੀ",
+        "سائبر", "آن لائن فراڈ",
+    )
+    identity_words = (
+        "passport", "aadhaar", "aadhar", "citizenship", "birth certificate",
+        "pan card", "पासपोर्ट", "आधार", "नागरिकता", "जन्म प्रमाण",
+        "பாஸ்போர்ட்", "ஆதார்", "குடியுரிமை",
+        "పాస్‌పోర్ట్", "ఆధార్", "పౌరసత్వం",
+        "ಪಾಸ್‌ಪೋರ್ಟ್", "ಆಧಾರ್", "ಪೌರತ್ವ",
+        "പാസ്പോർട്ട്", "ആധാർ", "പൗരത്വം",
+        "पासपोर्ट", "आधार", "नागरिकत्व",
+        "পাসপোর্ট", "আধার", "নাগরিকত্ব",
+        "પાસપોર્ટ", "આધાર", "નાગરિકતા",
+        "ਪਾਸਪੋਰਟ", "ਆਧਾਰ", "ਨਾਗਰਿਕਤਾ",
+        "پاسپورٹ", "آدھار", "شہریت",
+    )
+    utility_words = (
+        "electricity", "power cut", "discom", "electricity bill", "meter",
+        "disconnection", "disconnected", "electric connection",
+        "बिजली", "मीटर", "कनेक्शन", "बिजली बिल",
+        "மின்சாரம்", "மீட்டர்", "மின் இணைப்பு",
+        "విద్యుత్", "మీటర్", "విద్యుత్ కనెక్షన్",
+        "ವಿದ್ಯುತ್", "ಮೀಟರ್", "ವಿದ್ಯುತ್ ಸಂಪರ್ಕ",
+        "വൈദ്യുതി", "മീറ്റർ", "വൈദ്യുതി കണക്ഷൻ",
+        "वीज", "मीटर", "वीज जोडणी",
+        "বিদ্যুৎ", "মিটার", "বিদ্যুৎ সংযোগ",
+        "વીજળી", "મીટર", "વીજ કનેક્શન",
+        "ਬਿਜਲੀ", "ਮੀਟਰ", "ਬਿਜਲੀ ਕੁਨੈਕਸ਼ਨ",
+        "بجلی", "میٹر", "بجلی کنکشن",
+    )
+    education_words = (
+        "school", "admission", "rte", "education", "student", "teacher",
+        "tuition", " fee ", " fees ", "capitation", "dropout", "college",
+        "स्कूल", "प्रवेश", "शिक्षा", "छात्र", "फीस", "कैपिटेशन",
+        "பள்ளி", "சேர்க்கை", "கல்வி", "மாணவர்", "கட்டணம்",
+        "పాఠశాల", "ప్రవేశం", "విద్య", "విద్యార్థి", "ఫీజు",
+        "ಶಾಲೆ", "ಪ್ರವೇಶ", "ಶಿಕ್ಷಣ", "ವಿದ್ಯಾರ್ಥಿ", "ಶುಲ್ಕ",
+        "സ്കൂൾ", "പ്രവേശനം", "വിദ്യാഭ്യാസം", "വിദ്യാർത്ഥി",
+        "शाळा", "प्रवेश", "शिक्षण", "विद्यार्थी", "फी",
+        "স্কুল", "ভর্তি", "শিক্ষা", "ছাত্র", "ফি",
+        "શાળા", "પ્રવેશ", "શિક્ષણ", "વિદ્યાર્થી", "ફી",
+        "ਸਕੂਲ", "ਦਾਖਲਾ", "ਸਿੱਖਿਆ", "ਵਿਦਿਆਰਥੀ", "ਫੀਸ",
+        "اسکول", "داخلہ", "تعلیم", "طالب علم", "فیس",
+    )
+    labour_words = (
+        "salary", "wage", "wages", "employer", "employee", "worker",
+        "termination", "retrenchment", "dismissal", "gratuity", "provident fund",
+        "maternity", "bonus", "overtime", "labour", "labor", "layoff",
+        "resignation", "notice period", "trade union", "minimum wage",
+        "वेतन", "मजदूरी", "नियोक्ता", "कर्मचारी", "मजदूर", "छंटनी",
+        "ग्रेच्युटी", "भविष्य निधि", "मातृत्व", "नौकरी",
+        "சம்பளம்", "கூலி", "முதலாளி", "பணியாளர்", "தொழிலாளர்",
+        "జీతం", "వేతనం", "యజమాని", "ఉద్యోగి", "కార్మికుడు",
+        "ಸಂಬಳ", "ವೇತನ", "ಉದ್ಯೋಗದಾತ", "ಉದ್ಯೋಗಿ", "ಕಾರ್ಮಿಕ",
+        "ശമ്പളം", "കൂലി", "തൊഴിലുടമ", "തൊഴിലാളി",
+        "पगार", "मजुरी", "नियोक्ता", "कर्मचारी", "कामगार",
+        "বেতন", "মজুরি", "নিয়োগকর্তা", "কর্মচারী", "শ্রমিক",
+        "પગાર", "વેતન", "માલિક", "કર્મચારી", "મજૂર",
+        "ਤਨਖਾਹ", "ਮਜ਼ਦੂਰੀ", "ਮਾਲਕ", "ਕਰਮਚਾਰੀ", "ਮਜ਼ਦੂਰ",
+        "تنخواہ", "اجرت", "مالک", "ملازم", "مزدور",
+    )
+    property_words = (
+        " rent ", " rented ", " rental", " tenant", "tenant ", "landlord",
+        "eviction", "evict", "lease", "property", "sale deed", "registry",
+        "registration", "stamp duty", "possession", "partition", "mortgage",
+        "security deposit", "encroachment", "flat", "apartment", "builder",
+        "किराया", "किराएदार", "मकान मालिक", "बेदखली", "संपत्ति",
+        "रजिस्ट्री", "कब्जा", "बंटवारा", "बंधक", "फ्लैट",
+        "வாடகை", "வாடகையாளர்", "வீட்டு உரிமையாளர்", "வீடு",
+        "అద్దె", "అద్దెదారు", "యజమాని", "ఆస్తి", "ఇల్లు",
+        "ಬಾಡಿಗೆ", "ಬಾಡಿಗೆದಾರ", "ಮಾಲೀಕ", "ಆಸ್ತಿ", "ಮನೆ",
+        "വാടക", "വാടകക്കാരൻ", "ഉടമ", "സ്വത്ത്", "വീട്",
+        "भाडे", "भाडेकरू", "घरमालक", "मालमत्ता", "घर",
+        "ভাড়া", "ভাড়াটিয়া", "বাড়িওয়ালা", "সম্পত্তি", "বাড়ি",
+        "ભાડું", "ભાડૂત", "મકાનમાલિક", "મિલકત", "ઘર",
+        "ਕਿਰਾਇਆ", "ਕਿਰਾਏਦਾਰ", "ਮਕਾਨ ਮਾਲਕ", "ਜਾਇਦਾਦ", "ਘਰ",
+        "کرایہ", "کرایہ دار", "مالک مکان", "جائیداد", "گھر",
+    )
+    business_words = (
+        "company", "director", "shareholder", "partnership", "llp",
+        " contract", "contract ", "agreement", "cheque", "negotiable",
+        "arbitration", "business", "firm", "startup", "msme",
+        "कंपनी", "साझेदारी", "अनुबंध", "चेक", "व्यापार", "फर्म",
+        "நிறுவனம்", "கூட்டாண்மை", "ஒப்பந்தம்", "காசோலை", "வணிகம்",
+        "కంపెనీ", "భాగస్వామ్యం", "ఒప్పందం", "చెక్కు", "వ్యాపారం",
+        "ಕಂಪನಿ", "ಪಾಲುದಾರಿಕೆ", "ಒಪ್ಪಂದ", "ಚೆಕ್", "ವ್ಯಾಪಾರ",
+        "കമ്പനി", "പങ്കാളിത്തം", "കരാർ", "ചെക്ക്", "വ്യാപാരം",
+        "कंपनी", "भागीदारी", "करार", "धनादेश", "व्यवसाय",
+        "কোম্পানি", "অংশীদারিত্ব", "চুক্তি", "চেক", "ব্যবসা",
+        "કંપની", "ભાગીદારી", "કરાર", "ચેક", "વ્યવસાય",
+        "ਕੰਪਨੀ", "ਸਾਂਝੇਦਾਰੀ", "ਸਮਝੌਤਾ", "ਚੈੱਕ", "ਕਾਰੋਬਾਰ",
+        "کمپنی", "شراکت داری", "معاہدہ", "چیک", "کاروبار",
+    )
+    family_words = (
+        "divorce", "marriage", "maintenance", "alimony", "adoption", "custody",
+        "guardian", "inheritance", "succession", "probate", "dowry",
+        "domestic violence", "matrimonial", "stridhan", "wife", "husband",
+        "ancestral", "coparcenary", "daughter", "heir", "child marriage",
+        "तलाक", "विवाह", "भरण-पोषण", "गुजारा भत्ता", "गोद", "अभिरक्षा",
+        "विरासत", "उत्तराधिकार", "दहेज", "घरेलू हिंसा", "पत्नी", "पति",
+        "बेटी", "वारिस", "बाल विवाह",
+        "விவாகரத்து", "திருமணம்", "ஜீவனாம்சம்", "தத்தெடுப்பு", "பரம்பரை",
+        "வாரிசு", "மனைவி", "கணவன்", "வரதட்சணை",
+        "విడాకులు", "వివాహం", "భరణం", "దత్తత", "వారసత్వం", "భార్య", "భర్త",
+        "ವಿಚ್ಛೇದನ", "ವಿವಾಹ", "ಜೀವನಾಂಶ", "ದತ್ತು", "ಉತ್ತರಾಧಿಕಾರ", "ಹೆಂಡತಿ", "ಗಂಡ",
+        "വിവാഹമോചനം", "വിവാഹം", "ജീവനാംശം", "ദത്തെടുക്കൽ", "അനന്തരാവകാശം",
+        "घटस्फोट", "विवाह", "पोटगी", "दत्तक", "वारसा", "पत्नी", "पती",
+        "বিবাহবিচ্ছেদ", "বিবাহ", "ভরণপোষণ", "দত্তক", "উত্তরাধিকার", "স্ত্রী", "স্বামী",
+        "છૂટાછેડા", "લગ્ન", "ભરણપોષણ", "દત્તક", "વારસો", "પત્ની", "પતિ",
+        "ਤਲਾਕ", "ਵਿਆਹ", "ਭਰਨ-ਪੋਸ਼ਣ", "ਗੋਦ", "ਵਿਰਾਸਤ", "ਪਤਨੀ", "ਪਤੀ",
+        "طلاق", "شادی", "نان نفقہ", "گود", "وراثت", "بیوی", "شوہر",
+    )
+    child_words = (
+        "child", "minor", "pocso", "juvenile", "child labour", "child sexual",
+        "बच्चा", "बाल", "नाबालिग", "पॉक्सो", "किशोर", "बाल श्रम",
+        "குழந்தை", "சிறார்", "பாலியல்", "குழந்தைத் தொழிலாளர்",
+        "పిల్లలు", "బాల", "అప్రాప్త వయస్కుడు", "పోక్సో",
+        "ಮಗು", "ಮಕ್ಕಳ", "ಅಪ್ರಾಪ್ತ", "ಪೋಕ್ಸೋ",
+        "കുട്ടി", "ബാല", "പ്രായപൂർത്തിയാകാത്ത", "പോക്സോ",
+        "मूल", "बाल", "अज्ञान", "पॉक्सो",
+        "শিশু", "বাল", "নাবালক", "পকসো",
+        "બાળક", "બાળ", "સગીર", "પોક્સો",
+        "ਬੱਚਾ", "ਬਾਲ", "ਨਾਬਾਲਗ", "ਪੋਕਸੋ",
+        "بچہ", "بچوں", "نابالغ", "پوکسو",
     )
 
-    # Order matters: FIR before police ("Zero FIR" is about a legal process, not
-    # custody); traffic before consumer (e-challan disputes, not refunds).
-    if any(w in q for w in fir_words):
+    # Order matters: FIR before police ("Zero FIR" is a legal process, not
+    # custody); traffic before consumer (e-challan disputes, not refunds);
+    # specific subjects before broad ones (street vendor before property,
+    # senior citizens before family maintenance, cyber before business).
+    if has(*fir_words):
         return "fir"
-    if any(w in q for w in police_words):
+    if has(*police_words):
         return "police"
-    if any(w in q for w in traffic_words):
+    if has(*traffic_words):
         return "traffic"
-    if any(w in q for w in consumer_words):
+    if has(*consumer_words):
         return "consumer"
-    if any(w in q for w in rti_words):
+    if has(*rti_words):
         return "rti"
+    if has(*senior_words):
+        return "senior"
+    if has(*food_words):
+        return "food"
+    if has(*livelihood_words):
+        return "livelihood"
+    if has(*cyber_words):
+        return "cyber"
+    if has(*identity_words):
+        return "identity"
+    if has(*utility_words):
+        return "utility"
+    if has(*education_words):
+        return "education"
+    if has(*labour_words):
+        return "labour"
+    if has(*property_words):
+        return "property"
+    if has(*business_words):
+        return "business"
+    if has(*family_words):
+        return "family"
+    if has(*child_words):
+        return "child"
     return "default"

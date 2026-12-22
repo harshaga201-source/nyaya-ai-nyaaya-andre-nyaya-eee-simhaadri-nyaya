@@ -10,8 +10,9 @@ from backend.services.gemini_service import gemini_service
 logger = logging.getLogger(__name__)
 
 # Bumped whenever the answer engine / retrieval strategy changes, so stale
-# cached answers cannot resurface after an upgrade.
-CACHE_SCHEMA_VERSION = "v2"
+# cached answers cannot resurface after an upgrade. v3 introduces plain-language
+# answers, five sources and conversation-aware follow-ups.
+CACHE_SCHEMA_VERSION = "v3"
 
 def normalize_query(text: str, lang: str) -> str:
     """Normalize query text for exact cache key matching."""
@@ -72,13 +73,17 @@ class CacheService:
                 self._increment_hit(cache_key)
                 return row["answer"], citations, "exact"
 
-        # 3. Semantic cache (similarity >= 0.92) for general-knowledge questions
+        # 3. Semantic cache (similarity >= 0.92) for general-knowledge questions.
+        #    Only compare against entries written by the current answer schema;
+        #    an older cached answer (pre-plain-language, different citations)
+        #    must never be surfaced to a citizen after an upgrade.
         query_embedding = gemini_service.get_embedding(question)
         with get_db() as conn:
             cursor = conn.cursor()
             cursor.execute(
-                "SELECT cache_key, answer, citations, embedding FROM query_cache WHERE language = ? AND is_general_knowledge = 1",
-                (language.lower(),)
+                "SELECT cache_key, answer, citations, embedding FROM query_cache "
+                "WHERE language = ? AND is_general_knowledge = 1 AND cache_key LIKE ?",
+                (language.lower(), f"{CACHE_SCHEMA_VERSION}::%")
             )
             rows = cursor.fetchall()
             for r in rows:
