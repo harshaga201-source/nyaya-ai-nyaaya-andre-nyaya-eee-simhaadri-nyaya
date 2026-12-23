@@ -3,8 +3,24 @@ import { Platform } from 'react-native';
 // Resolve backend URL dynamically for Web, Android emulator, iOS simulator, or LAN
 export function getBackendUrl(): string {
   if (Platform.OS === 'web' && typeof window !== 'undefined' && window.location) {
-    const host = window.location.hostname || 'localhost';
-    return `http://${host}:8000`;
+    const loc = window.location;
+    const host = loc.hostname || 'localhost';
+    const isLocalOrLan =
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      /^10\./.test(host) ||
+      /^192\.168\./.test(host) ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host);
+    // When the web build is served by the backend itself (LAN, localhost:8000,
+    // or a public HTTPS tunnel through the privacy proxy), the API lives on the
+    // same origin. Only the Expo dev server (port 8081) needs the :8000 port.
+    if (loc.protocol === 'https:' || loc.port === '8000' || loc.port === '') {
+      return loc.origin;
+    }
+    if (isLocalOrLan) {
+      return `http://${host}:8000`;
+    }
+    return loc.origin;
   }
   // For Expo mobile apps, fallback to standard localhost or customizable via environment
   return process.env.EXPO_PUBLIC_BACKEND_URL || 'http://localhost:8000';
